@@ -1,0 +1,924 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+			<!-- ======================== Banner Start ==================== -->
+			<div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+				<ol class="carousel-indicators">
+					<li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+					<li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+					<li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+				</ol>
+				<div class="carousel-inner">
+					<div class="carousel-item active">
+						<img class="d-block w-100" src="{% static 'img/banner-13.jpg' %}" alt="First slide">
+						<div class="carousel-caption banner_caption">
+							<h4>سفارش خود را درب منزل <span class="theme-cl">رایگان</span> تحویل بگیرید</h4>
+							<p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون.</p>
+							<a href="#" class="btn btn-theme">سفارش جدید</a>
+						</div>
+					</div>
+
+					<div class="carousel-item">
+						<img class="d-block w-100" src="{% static 'img/banner-14.jpg' %}" alt="First slide">
+						<div class="carousel-caption banner_caption">
+							<h4>میوه ها و <span class="theme-cl">سبزیجات تازه</span> را دریافت کنید </h4>
+							<p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون.</p>
+							<a href="#" class="btn btn-theme">سفارش جدید</a>
+						</div>
+					</div>
+
+					<div class="carousel-item">
+						<img class="d-block w-100" src="{% static 'img/banner-15.jpg' %}" alt="First slide">
+						<div class="carousel-caption banner_caption">
+							<h4>میوه های تازه را <span class="theme-cl">در شهر خود</span> رایگان تحویل بگیرید</h4>
+							<p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون.</p>
+							<a href="#" class="btn btn-theme">سفارش جدید</a>
+						</div>
+					</div>
+
+				</div>
+
+				<a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+					<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+					<span class="sr-only">قبلی</span>
+				</a>
+				<a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+					<span class="carousel-control-next-icon" aria-hidden="true"></span>
+					<span class="sr-only">بعدی</span>
+				</a>
+			</div>
+			<!-- ======================== Banner End ==================== -->
+
+			<!-- ======================== Fresh Money Plants Start ==================== -->
+			<section>
+				<div class="container">
+
+					<div class="row">
+						<div class="col-lg-12 col-md-12 col-sm-12">
+							<div class="sec-heading-flex pl-2 pr-2">
+								<div class="sec-heading-flex-one">
+									<h2>گیاهان تازه رسیده</h2>
+								</div>
+								<div class="sec-heading-flex-last">
+									<a href="search-sidebar-2.html" class="btn btn-theme">بیشتر<i class="ti-arrow-left mr-2"></i></a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-lg-12 col-md-12">
+							<div class="owl-carousel products-slider owl-theme">
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<span class="woo_pr_tag hot">ویژه</span>
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/organic/1.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/organic/2.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<span class="woo_pr_tag new">جدید</span>
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/organic/3.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<span class="woo_offer_sell">20% تخفیف</span>
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/organic/4.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<span class="woo_pr_tag hot">ویژه</span>
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/organic/5.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/organic/6.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<span class="woo_pr_tag hot">ویژه</span>
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/organic/7.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<span class="woo_pr_tag new">جدید</span>
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/organic/8.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<div class="clearfix"></div>
+			<!-- ======================== Fresh Money Plants End ==================== -->
+
+			<!-- ======================== New & Beautiful Flowers Start ==================== -->
+			<section class="pt-0">
+				<div class="container">
+
+					<div class="row">
+						<div class="col-lg-12 col-md-12 col-sm-12">
+							<div class="sec-heading-flex pl-2 pr-2">
+								<div class="sec-heading-flex-one">
+									<h2>گل های جدید و زیبا</h2>
+								</div>
+								<div class="sec-heading-flex-last">
+									<a href="search-sidebar-2.html" class="btn btn-theme">بیشتر<i class="ti-arrow-left mr-2"></i></a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-lg-12 col-md-12">
+							<div class="owl-carousel products-slider owl-theme">
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/flower/1.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<span class="woo_pr_tag hot">ویژه</span>
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/flower/2.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/flower/3.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<span class="woo_pr_tag new">جدید</span>
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/flower/4.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/flower/5.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<span class="woo_pr_tag hot">ویژه</span>
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/flower/6.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/flower/7.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<span class="woo_offer_sell">10% تخفیف</span>
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/flower/8.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<div class="clearfix"></div>
+			<!-- ======================== New & Beautiful Flowers End ==================== -->
+
+			<!-- ======================== Fruits Offers Start ==================== -->
+			<section class="pt-0 pb-0">
+				<div class="container">
+					<div class="row align-items-center bg-light offer_flix rounded">
+
+						<div class="col-lg-7 col-md-7 col-sm-12">
+							<div class="offer_block_caption">
+								<h2 class="mb-4">محصولات هفته<br>تا 40٪ تخفیف در گیاهان تازه</h2>
+								<a href="search-sidebar-2.html" class="btn btn-warning">همه محصولات<i class="ti-arrow-left mr-2"></i></a>
+							</div>
+						</div>
+
+						<div class="col-lg-5 col-md-5 col-sm-12">
+							<div class="ordering">
+								<img src="{% static 'img/organic/11.png' %}" class="img-fluid" alt="" />
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</section>
+			<!-- ======================== Fruits Offers End ==================== -->
+
+			<!-- ======================== Fresh Vegetables & Fruits Start ==================== -->
+			<section class="">
+				<div class="container">
+
+					<div class="row">
+						<div class="col-lg-12 col-md-12 col-sm-12">
+							<div class="sec-heading-flex pl-2 pr-2">
+								<div class="sec-heading-flex-one">
+									<h2>محصولات جدید اضافه شد</h2>
+								</div>
+								<div class="sec-heading-flex-last">
+									<a href="search-sidebar-2.html" class="btn btn-theme">بیشتر<i class="ti-arrow-left mr-2"></i></a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-lg-12 col-md-12">
+							<div class="owl-carousel products-slider owl-theme">
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<span class="woo_pr_tag hot">ویژه</span>
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/organic/1.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/organic/2.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<span class="woo_pr_tag new">جدید</span>
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/organic/3.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/organic/10.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<span class="woo_offer_sell">10% تخفیف</span>
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/organic/5.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<span class="woo_pr_tag hot">ویژه</span>
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/organic/6.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/organic/7.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Single Item -->
+								<div class="item">
+									<div class="woo_product_grid">
+										<span class="woo_pr_tag new">جدید</span>
+										<div class="woo_product_thumb">
+											<img src="{% static 'img/organic/8.png' %}" class="img-fluid" alt="" />
+										</div>
+										<div class="woo_product_caption center">
+											<div class="woo_rate">
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star filled"></i>
+												<i class="fa fa-star"></i>
+											</div>
+											<div class="woo_title">
+												<h4 class="woo_pro_title"><a href="detail-1.html">عنوان محصول</a></h4>
+											</div>
+											<div class="woo_price">
+												<h6>7200 تومان<span class="less_price">11200 تومان</span></h6>
+											</div>
+										</div>
+										<div class="woo_product_cart hover">
+											<ul>
+												<li><a href="javascript:void(0);" data-toggle="modal" data-target="#viewproduct-over" class="woo_cart_btn btn_cart"><i class="ti-eye"></i></a></li>
+												<li><a href="add-to-cart.html" class="woo_cart_btn btn_view"><i class="ti-shopping-cart"></i></a></li>
+												<li><a href="wishlist.html" class="woo_cart_btn btn_save"><i class="ti-heart"></i></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<div class="clearfix"></div>
+			<!-- ======================== Fresh Vegetables & Fruits End ==================== -->
+
+
+{% endblock %}

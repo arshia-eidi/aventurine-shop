@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="icon" href="{% static 'img/favicon.png' %}" type="image/gif" sizes="16x16">
+    <title>اودکس - قالب فروشگاهی HTML</title>
+    <link href="{% static 'css/styles.css' %}" rel="stylesheet">
+
+</head>
+
+<body class="organic-theme">
+<div id="main-wrapper">
+
+
+    {% include "shared/Header.html" %}
+    {% include "shared/messages.html" %}
+    {% block content %}{% endblock %}
+    {% include "shared/Footer.html" %}
+
+</div>
+
+
+
+
+<!-- ============================================================== -->
+<!-- All Jquery -->
+<!-- ============================================================== -->
+<script src="{% static 'js/jquery.min.js' %}"></script>
+<script src="{% static 'js/popper.min.js' %}"></script>
+<script src="{% static 'js/bootstrap.min.js' %}"></script>
+<script src="{% static 'js/metisMenu.min.js' %}"></script>
+<script src="{% static 'js/owl-carousel.js' %}"></script>
+<script src="{% static 'js/ion.rangeSlider.min.js' %}"></script>
+<script src="{% static 'js/smoothproducts.js' %}"></script>
+<script src="{% static 'js/jquery-rating.js' %}"></script>
+<script src="{% static 'js/jQuery.style.switcher.js' %}"></script>
+<script src="{% static 'js/custom.js' %}"></script>
+<!-- ============================================================== -->
+<!-- This page plugins -->
+<!-- ============================================================== -->
+
+<script>
+    function openRightMenu() {
+        document.getElementById("rightMenu").style.display = "block";
+    }
+
+    function closeRightMenu() {
+        document.getElementById("rightMenu").style.display = "none";
+    }
+</script>
+
+<script>
+    function openLeftMenu() {
+        document.getElementById("leftMenu").style.display = "block";
+    }
+
+    function closeLeftMenu() {
+        document.getElementById("leftMenu").style.display = "none";
+    }
+</script>
+</body>
+</html>

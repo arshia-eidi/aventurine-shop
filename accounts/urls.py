@@ -1,0 +1,20 @@
+from django.urls import path
+from . import views
+
+
+app_name = 'accounts'
+urlpatterns = [
+    path('login/', views.user_login, name='login'),
+    path('register/', views.user_register, name='register'),
+    path('logout/', views.user_logout, name='logout'),
+    path('forgot-password/', views.forgot_password, name='forgot_password'),
+    path('phone_login/', views.phone_login, name='phone_login'),
+    path('verify/', views.verify, name='verify'),
+    path('reset/', views.UserPassReset.as_view(), name='reset'),
+    path('reset/done/', views.PasswordResetDone.as_view(), name='password_reset_done'),
+    path('confirm/<uidb64>/<token>/', views.PasswordResetConfirm.as_view(), name='password_reset_confirm'),
+    path('dashboard/', views.user_dashboard, name='user_dashboard'),
+    path('dashboard/reset_password', views.UserChangePassword.as_view(), name='user_reset_password'),
+
+
+]
