@@ -9,44 +9,52 @@
                     <!-- Total Items -->
                     <div class="card style-2">
                         <div class="card-header">
-                            <h4 class="mb-0">جزئیات حساب</h4>
+                            <h4 class="mb-0">ادرس های من</h4>
                         </div>
-                        <div class="card-body">
-                            <form class="submit-page">
-                                <div class="row">
+                        {% for address in addresses %}
+                            <div class="card-body">
+                                <form class="submit-page">
+                                    <div class="row">
 
-                                    <div class="col-12 col-md-6">
-                                        <!-- Email -->
-                                        <div class="form-group">
-                                            <label>نام و نام خانوادگی</label>
-                                            <input class="form-control" type="password" placeholder="رمز عبور فعلی *"
-                                                   required="">
+
+                                        <div class="col-12 col-md-6">
+                                            <div class="form-group">
+                                                <label>نام و نام خانوادگی گیرنده</label>
+                                                <p>{{ address.first_name }} {{ address.last_name }}</p>
+                                            </div>
                                         </div>
+
+                                        <div class="col-12 col-md-6">
+                                            <div class="form-group">
+                                                <label>استان و شهر</label>
+                                                <p>{{ address.state }}, {{ address.city }}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-6">
+                                            <div class="form-group">
+                                                <label>کد پستی</label>
+                                                <p>{{ address.postal_code }}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-6">
+                                            <div class="form-group">
+                                                <label>شماره تماس</label>
+                                                <p>0{{ address.phone }}</p>
+                                            </div>
+                                        </div>
+
+                                        <a href="#"> ویرایش آدرس </a>
+
+
+
                                     </div>
 
-
-                                    <div class="col-12">
-                                        <div class="form-group">
-                                            <label>آدرس ایمیل</label>
-                                            <input class="form-control" type="password" placeholder="رمز عبور فعلی *"
-                                                   required="">
-                                        </div>
-                                    </div>
-
-
-                                    <div class="col-12">
-                                        <div class="form-group">
-                                            <label>شماره تلفن</label>
-                                            <input class="form-control" type="password" placeholder="رمز عبور فعلی *"
-                                                   required="">
-                                        </div>
-                                    </div>
-
-
-                                </div>
-
-                            </form>
-                        </div>
+                                </form>
+                            </div>
+                        {% endfor %}
+                    <a href="#"> اضافه کردن آدرس </a>
                     </div>
                 </div>
 

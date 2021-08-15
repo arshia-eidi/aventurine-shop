@@ -34,8 +34,8 @@ class User(AbstractBaseUser):
 
 class UserAddress(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='user_address')
-    first_name = models.CharField(max_length=100, verbose_name='نام')
-    last_name = models.CharField(max_length=100, verbose_name='نام خانوادگی')
+    first_name = models.CharField(max_length=100, verbose_name='نام گیرنده')
+    last_name = models.CharField(max_length=100, verbose_name='نام خانوادگی گیرنده')
     state = models.CharField(max_length=50, verbose_name='استان')
     city = models.CharField(max_length=50, verbose_name='شهر')
     address = models.TextField(max_length=500, verbose_name='آدرس')

@@ -104,3 +104,15 @@ class PhoneLoginForm(forms.Form):
 
 class VerifyCodeForm(forms.Form):
     code = forms.IntegerField(max_value=5)
+
+
+class EditUserForm(forms.ModelForm):
+
+    class Meta:
+        model = User
+        fields = ('email', 'first_name', 'last_name')
+        widgets = {
+            'email': forms.TextInput(attrs={'class': 'form-control'}),
+            'first_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'last_name': forms.TextInput(attrs={'class': 'form-control'}),
+        }

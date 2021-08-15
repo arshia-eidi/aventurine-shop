@@ -15,6 +15,8 @@ urlpatterns = [
     path('confirm/<uidb64>/<token>/', views.PasswordResetConfirm.as_view(), name='password_reset_confirm'),
     path('dashboard/', views.user_dashboard, name='user_dashboard'),
     path('dashboard/reset_password', views.UserChangePassword.as_view(), name='user_reset_password'),
+    path('dashboard/edit_user/', views.edit_user, name='edit_user'),
+    path('dashboard/user_address', views.user_address, name='user_address'),
 
 
 ]

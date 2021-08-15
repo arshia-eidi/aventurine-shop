@@ -6,7 +6,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import views as auth_views, authenticate, login, logout
 from django.urls import reverse_lazy
 from django.core import validators
-from .forms import UserLoginForm, UserRegistrationForm, PhoneLoginForm, VerifyCodeForm
+from .forms import UserLoginForm, UserRegistrationForm, PhoneLoginForm, VerifyCodeForm, EditUserForm
 from .models import User, UserAddress
 
 
@@ -138,3 +138,25 @@ class UserChangePassword(auth_views.PasswordChangeView):
         user = form.save()
         messages.success(self.request, 'گذرواژه ی شما تغییر کرد!', 'success')
         return super().form_valid(form)
+
+
+@login_required
+def edit_user(request):
+    user = get_object_or_404(User, id=request.user.id)
+    if request.method == 'POST':
+        form = EditUserForm(request.POST, instance=user)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'مشخصات تغییر یافت!', 'success')
+            return redirect('accounts:user_dashboard')
+    else:
+        form = EditUserForm(instance=user)
+    context = {'form': form}
+    return render(request, 'accounts/edit_user.html', context)
+
+
+@login_required
+def user_address(request):
+    addresses = UserAddress.objects.filter(user_id=request.user.id)
+    context = {'addresses': addresses}
+    return render(request, 'accounts/user_address.html', context)
