@@ -6,7 +6,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import views as auth_views, authenticate, login, logout
 from django.urls import reverse_lazy
 from django.core import validators
-from .forms import UserLoginForm, UserRegistrationForm, PhoneLoginForm, VerifyCodeForm, ResetPasswordForm
+from .forms import UserLoginForm, UserRegistrationForm, PhoneLoginForm, VerifyCodeForm
 from .models import User, UserAddress
 
 
