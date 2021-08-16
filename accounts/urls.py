@@ -17,6 +17,9 @@ urlpatterns = [
     path('dashboard/reset_password', views.UserChangePassword.as_view(), name='user_reset_password'),
     path('dashboard/edit_user/', views.edit_user, name='edit_user'),
     path('dashboard/user_address', views.user_address, name='user_address'),
+    path('dashboard/user_address_edit/<int:address_id>', views.user_address_edit, name='user_address_edit'),
+    path('dashboard/user_address_delete/<int:address_id>', views.user_address_delete, name='user_address_delete'),
+    path('dashboard/user_address_add/<int:user_id>', views.user_address_add, name='user_address_add'),
 
 
 ]

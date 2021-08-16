@@ -1,4 +1,6 @@
 from random import randint
+
+from django.utils.text import slugify
 from kavenegar import *
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -6,7 +8,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import views as auth_views, authenticate, login, logout
 from django.urls import reverse_lazy
 from django.core import validators
-from .forms import UserLoginForm, UserRegistrationForm, PhoneLoginForm, VerifyCodeForm, EditUserForm
+from .forms import UserLoginForm, UserRegistrationForm, PhoneLoginForm, VerifyCodeForm, EditUserForm, AddressForm
 from .models import User, UserAddress
 
 
@@ -123,13 +125,6 @@ class PasswordResetConfirm(auth_views.PasswordResetConfirmView):
         return super().form_valid(form)
 
 
-@login_required
-def user_dashboard(request):
-    user = User.objects.get(id=request.user.id)
-    context = {'user': user}
-    return render(request, 'accounts/user_dashboard.html', context)
-
-
 class UserChangePassword(auth_views.PasswordChangeView):
     template_name = 'accounts/user_reset_password.html'
     success_url = reverse_lazy('accounts:user_dashboard')
@@ -138,6 +133,13 @@ class UserChangePassword(auth_views.PasswordChangeView):
         user = form.save()
         messages.success(self.request, 'گذرواژه ی شما تغییر کرد!', 'success')
         return super().form_valid(form)
+
+
+@login_required
+def user_dashboard(request):
+    user = User.objects.get(id=request.user.id)
+    context = {'user': user}
+    return render(request, 'accounts/user_dashboard.html', context)
 
 
 @login_required
@@ -160,3 +162,46 @@ def user_address(request):
     addresses = UserAddress.objects.filter(user_id=request.user.id)
     context = {'addresses': addresses}
     return render(request, 'accounts/user_address.html', context)
+
+
+@login_required
+def user_address_edit(request, address_id):
+    address = get_object_or_404(UserAddress, id=address_id, user=request.user.id)
+    if request.method == 'POST':
+        form = AddressForm(request.POST, instance=address)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'نشانی تغییر یافت!', 'success')
+            return redirect('accounts:user_address')
+    else:
+        form = AddressForm(instance=address)
+    context = {'form': form}
+    return render(request, 'accounts/user_address_edit.html', context)
+
+
+@login_required
+def user_address_delete(request, address_id):
+    if address_id:
+        get_object_or_404(UserAddress, id=address_id, user=request.user.id).delete()
+        messages.success(request, 'نشانی حذف شد!', 'danger')
+        return redirect('accounts:user_address')
+    else:
+        return redirect('accounts:dashboard')
+
+
+@login_required
+def user_address_add(request, user_id):
+    if request.user.id == user_id:
+        if request.method == 'POST':
+            form = AddressForm(request.POST)
+            if form.is_valid():
+                new_address = form.save(commit=False)
+                new_address.user = request.user
+                new_address.save()
+                messages.success(request, 'نشانی جدید اضافه شد!', 'success')
+                return redirect('accounts:user_address')
+        else:
+            form = AddressForm()
+        return render(request, 'accounts/user_address_add.html', {'form': form})
+    else:
+        return redirect('home')

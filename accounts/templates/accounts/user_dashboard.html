@@ -19,7 +19,7 @@
                                         <!-- Email -->
                                         <div class="form-group">
                                             <label>نام و نام خانوادگی</label>
-                                            <p>{{ user.first_name }} {{ user.last_name }}</p>
+                                            <p>{{ user.first_name|default_if_none:"-" }} {{ user.last_name|default_if_none:"-" }}</p>
                                         </div>
                                     </div>
 
@@ -27,7 +27,7 @@
                                     <div class="col-12">
                                         <div class="form-group">
                                             <label>آدرس ایمیل</label>
-                                            <p>{{ user.email }}</p>
+                                            <p>{{ user.email|default_if_none:"-" }}</p>
                                         </div>
                                     </div>
 
@@ -38,10 +38,6 @@
                                             <p>0{{ user.phone }}</p>
                                         </div>
                                     </div>
-
-
-
-
 
                                 </div>
 

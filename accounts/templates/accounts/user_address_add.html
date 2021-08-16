@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <section class="gray">
+        <div class="container">
+            <div class="row">
+                {% include 'accounts/user_dashboard_sidebar.html' %}
+                <div class="col-lg-8 col-md-9">
+                    <!-- Total Items -->
+                    <div class="card style-2">
+                        <div class="card-header">
+                            <h4 class="mb-0">جزئیات حساب</h4>
+                        </div>
+                        <div class="card-body">
+                            <form class="submit-page" method="post">
+                                {% csrf_token %}
+                                <div class="row">
+
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label>نام</label>
+                                            {{ form.first_name }}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label>نام خانوادگی</label>
+                                            {{ form.last_name }}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label>استان</label>
+                                            {{ form.state }}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label>شهر</label>
+                                            {{ form.city }}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label>نشانی دقیق</label>
+                                            {{ form.address }}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label>کد پستی</label>
+                                            {{ form.postal_code }}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label>شماره تلفن گیرنده</label>
+                                            {{ form.phone }}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <button class="btn btn-dark" type="submit">ذخیره تغییرات</button>
+                                    </div>
+
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+{% endblock %}

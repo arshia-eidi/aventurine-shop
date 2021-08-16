@@ -45,16 +45,20 @@
                                             </div>
                                         </div>
 
-                                        <a href="#"> ویرایش آدرس </a>
-
+                                        <a href="{% url 'accounts:user_address_edit' address.id %}" style="color: red">
+                                            ویرایش آدرس </a>
+                                        <a href="{% url 'accounts:user_address_delete' address.id %}" style="color: red">
+                                            حذف آدرس </a>
 
 
                                     </div>
 
                                 </form>
                             </div>
+
                         {% endfor %}
-                    <a href="#"> اضافه کردن آدرس </a>
+
+                        <a href="{% url "accounts:user_address_add" user.id %}"> اضافه کردن آدرس </a>
                     </div>
                 </div>
 
