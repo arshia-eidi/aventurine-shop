@@ -43,4 +43,4 @@ class UserAddress(models.Model):
     phone = models.CharField(max_length=11, verbose_name='شماره تماس')
 
     def __str__(self):
-        return 'نشانی'
+        return self.user
