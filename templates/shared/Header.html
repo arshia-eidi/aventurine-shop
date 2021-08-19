@@ -306,7 +306,7 @@
                                         <li><a href="404.html">404</a></li>
                                     </ul>
                                 </li>
-                                <li><a href="{% url 'home' %}">وبلاگ</a></li>
+                                <li><a href="{% url 'products:products_list' %}">محصولات</a></li>
                                 {% if request.user.is_authenticated %}
                                     <li><a href="{% url 'accounts:user_dashboard' %}">پنل کاربری</a></li>
                                 {% endif %}
