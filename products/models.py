@@ -21,6 +21,9 @@ class Category(models.Model):
     def __str__(self):
         return self.name
 
+    def get_absolute_url(self):
+        return reverse('products:category_filter', args=[self.slug, ])
+
 
 class Product(models.Model):
     categories = models.ManyToManyField(Category, related_name='products', verbose_name='دسته بندی ها')
@@ -40,7 +43,7 @@ class Product(models.Model):
     created = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ('created',)
+        ordering = ('-created',)
         verbose_name = 'محصول'
         verbose_name_plural = 'محصولات'
 
@@ -49,7 +52,8 @@ class Product(models.Model):
 
 
 class ProductImages(models.Model):
-    product = models.ForeignKey(Product, default=None, on_delete=models.CASCADE, verbose_name='محصول')
+    product = models.ForeignKey(Product, default=None, on_delete=models.CASCADE, verbose_name='محصول',
+                                related_name='iproduct')
     images = models.FileField(upload_to=f"products/{current_time.year}/{current_time.month}/", verbose_name='عکس ها')
 
     class Meta:

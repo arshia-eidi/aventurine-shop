@@ -24,6 +24,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'sorl.thumbnail',
     # my apps
     'accounts.apps.AccountsConfig',
     'products.apps.ProductsConfig',
@@ -59,8 +60,6 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'aventurine_shop.wsgi.application'
-
-
 
 # Database
 # https://docs.djangoproject.com/en/3.2/ref/settings/#databases
@@ -99,7 +98,6 @@ AUTHENTICATION_BACKENDS = [
     'accounts.authenticate.EmailAuthBackend',
 ]
 
-
 # Internationalization
 # https://docs.djangoproject.com/en/3.2/topics/i18n/
 
@@ -113,14 +111,12 @@ USE_L10N = True
 
 USE_TZ = True
 
-
 # Default primary key field type
 # https://docs.djangoproject.com/en/3.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = 'accounts.User'
-
 
 STATIC_URL = '/static/'
 
@@ -134,8 +130,6 @@ MEDIA_URL = "/media/"
 
 MEDIA_ROOT = os.path.join(BASE_DIR, "static_files", "media_root")
 
-
-
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_HOST_USER = 'HISTORICAL_VALUE_REMOVED'
@@ -143,4 +137,3 @@ EMAIL_HOST_PASSWORD = 'HISTORICAL_VALUE_REMOVED'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 DEFAULT_FROM_EMAIL = 'HISTORICAL_VALUE_REMOVED'
-

@@ -1,0 +1,317 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <section>
+        <div class="container">
+            <div class="row">
+
+
+                <div class="col-lg-6 col-md-12 col-sm-12">
+                    <div class="sp-loading" style="display: none;">
+                        <img src="assets/img/detail/detail-6.png" alt="">
+                        <br>
+                        بارگیری تصاویر
+                    </div>
+                    <div class="sp-wrap sp-non-touch" style="display: inline-block;">
+
+
+                        <div class="sp-large"><img
+                                src="{{ product.main_image.url }}" alt=""></div>
+                    </div>
+                </div>
+
+
+                <div class="col-lg-6 col-md-12 col-sm-12">
+                    <div class="woo_pr_detail">
+
+                        <div class="woo_cats_wrps">
+                            {% for category in product.categories.all %}
+                                <a href="#">{{ category }} ,</a>
+                            {% endfor %}
+                        </div>
+                        <h2 class="woo_pr_title">{{ product.title }}</h2>
+
+                        <div class="woo_pr_reviews">
+                            <div class="woo_pr_total_reviews">
+                                <a href="#">(124 نظرات)</a>
+                            </div>
+                        </div>
+
+                        <div class="woo_pr_short_desc">
+                            <p>{{ product.description }}</p>
+                        </div>
+
+                        <div class="woo_pr_price">
+                            <div class="woo_pr_offer_price">
+                                <h3>{{ product.price }} تومان </h3>
+                            </div>
+
+                        </div>
+
+                            <!-- Short Info -->
+                            <div class="pr_info_prefix grocery_style mb-3">
+
+                                <!-- First -->
+                                <div class="cart_sku_preflix">
+                                    <div class="sku_preflix_first"><strong>رنگ :</strong></div>
+                                    <div class="sku_preflix_last">{{ product.color }}</div>
+                                </div>
+
+                                <!-- First -->
+                                <div class="cart_sku_preflix">
+                                    <div class="sku_preflix_first"><strong>جنس :</strong></div>
+                                    <div class="sku_preflix_last">{{ product.kind }}</div>
+                                </div>
+
+                                <!-- First -->
+                                <div class="cart_sku_preflix">
+                                    <div class="sku_preflix_first"><strong>ابعاد :</strong></div>
+                                    <div class="sku_preflix_last">{{ product.dimensions }}</div>
+                                </div>
+
+                                <!-- First -->
+                                <div class="cart_sku_preflix">
+                                    <div class="sku_preflix_first"><strong>وزن :</strong></div>
+                                    <div class="sku_preflix_last">{{ product.weight }}</div>
+                                </div>
+
+                                <!-- First -->
+                                <div class="cart_sku_preflix">
+                                    <div class="sku_preflix_first"><strong>سایز :</strong></div>
+                                    <div class="sku_preflix_last">{{ product.size }}</div>
+                                </div>
+
+                                <!-- First -->
+                                <div class="cart_sku_preflix">
+                                    <div class="sku_preflix_first"><strong>تعداد :</strong></div>
+                                    <div class="sku_preflix_last">{{ product.quantity }}</div>
+                                </div>
+
+                            </div>
+
+
+
+                        <div class="woo_btn_action">
+                            <div class="col-12 col-lg-auto">
+                                <input type="number" class="form-control qua_pr mb-2" value="1">
+                            </div>
+                            <div class="col-12 col-lg-auto">
+                                <button type="submit" class="btn btn-block btn-dark mb-2">افزودن به سبد خرید <i
+                                        class="ti-shopping-cart-full mr-2"></i></button>
+                            </div>
+                            <div class="col-12 col-lg-auto">
+                                <button class="btn btn-gray btn-block mb-2" data-toggle="button">مورد علاقه <i
+                                        class="ti-heart mr-2"></i></button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Product Description -->
+            <div class="row mt-5">
+                <div class="col-lg-12 col-md-12">
+                    <div class="custom-tab style-1">
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" id="description-tab" data-toggle="tab" href="#description"
+                                   role="tab" aria-controls="description" aria-selected="true" aria-expanded="true">توضیحات</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="information-tab" data-toggle="tab" href="#information"
+                                   role="tab" aria-controls="information" aria-selected="false" aria-expanded="false">اطلاعات
+                                    تکمیلی</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="reviews-tab" data-toggle="tab" href="#reviews" role="tab"
+                                   aria-controls="reviews" aria-selected="false" aria-expanded="false">نظرات</a>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="myTabContent">
+                            <div class="tab-pane fade active show" id="description" role="tabpanel"
+                                 aria-labelledby="description-tab" aria-expanded="true">
+                                <p>{{ product.description }}</p>
+                            </div>
+                            <div class="tab-pane fade" id="information" role="tabpanel"
+                                 aria-labelledby="information-tab" aria-expanded="false">
+                                <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان
+                                    گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و
+                                    برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی
+                                    می باشد.</p>
+                                <div class="product_meta">
+                                    <span class="sku_wrapper">شماره محصول: <span class="sku">1001</span></span>
+                                    <span class="posted_in">دسته بندی:
+												<a href="#" rel="tag">صندلی</a>,
+												<a href="#" rel="tag">چوب</a>
+											</span>
+                                    <span class="tagged_as">برچسب ها:
+												<a href="#" rel="tag">صندلی</a>,
+												<a href="#" rel="tag">مبلمان</a>
+											</span>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="reviews" role="tabpanel" aria-labelledby="reviews-tab"
+                                 aria-expanded="false">
+                                <div class="review-wrapper">
+                                    <div class="review-wrapper-header">
+                                        <h4>24 نظرات</h4>
+                                    </div>
+                                    <div class="review-wrapper-body">
+                                        <ul class="review-list">
+                                            <li>
+                                                <div class="reviews-box">
+                                                    <div class="review-body">
+                                                        <div class="review-avatar">
+                                                            <img alt="" src="assets/img/user-3.jpg"
+                                                                 class="avatar avatar-140 photo">
+                                                        </div>
+                                                        <div class="review-content">
+                                                            <div class="review-info">
+                                                                <div class="review-comment">
+                                                                    <div class="review-author">
+                                                                        کول هریس
+                                                                    </div>
+                                                                    <div class="review-comment-stars">
+                                                                        <i class="fa fa-star"></i>
+                                                                        <i class="fa fa-star"></i>
+                                                                        <i class="fa fa-star"></i>
+                                                                        <i class="fa fa-star"></i>
+                                                                        <i class="fa fa-star empty"></i>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="review-comment-date">
+                                                                    <div class="review-date">
+                                                                        <span>4 هفته پیش</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت
+                                                                چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون
+                                                                بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و
+                                                                برای شرایط فعلی تکنولوژی مورد نیاز.</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </li>
+
+                                            <li>
+                                                <div class="reviews-box">
+                                                    <div class="review-body">
+                                                        <div class="review-avatar">
+                                                            <img alt="" src="assets/img/user-4.jpg"
+                                                                 class="avatar avatar-140 photo">
+                                                        </div>
+                                                        <div class="review-content">
+                                                            <div class="review-info">
+                                                                <div class="review-comment">
+                                                                    <div class="review-author">
+                                                                        ماریا مبارک
+                                                                    </div>
+                                                                    <div class="review-comment-stars">
+                                                                        <i class="fa fa-star"></i>
+                                                                        <i class="fa fa-star"></i>
+                                                                        <i class="fa fa-star"></i>
+                                                                        <i class="fa fa-star"></i>
+                                                                        <i class="fa fa-star empty"></i>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="review-comment-date">
+                                                                    <div class="review-date">
+                                                                        <span>3 هفته پیش</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت
+                                                                چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون
+                                                                بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و
+                                                                برای شرایط فعلی تکنولوژی مورد نیاز.</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </li>
+
+                                            <li>
+                                                <div class="reviews-box">
+                                                    <div class="review-body">
+                                                        <div class="review-avatar">
+                                                            <img alt="" src="assets/img/user-5.jpg"
+                                                                 class="avatar avatar-140 photo">
+                                                        </div>
+                                                        <div class="review-content">
+                                                            <div class="review-info">
+                                                                <div class="review-comment">
+                                                                    <div class="review-author">
+                                                                        وادن ویل
+                                                                    </div>
+                                                                    <div class="review-comment-stars">
+                                                                        <i class="fa fa-star"></i>
+                                                                        <i class="fa fa-star"></i>
+                                                                        <i class="fa fa-star"></i>
+                                                                        <i class="fa fa-star"></i>
+                                                                        <i class="fa fa-star empty"></i>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="review-comment-date">
+                                                                    <div class="review-date">
+                                                                        <span>5 هفته پیش</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت
+                                                                چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون
+                                                                بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و
+                                                                برای شرایط فعلی تکنولوژی مورد نیاز.</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="review-wrapper">
+                                    <div class="review-wrapper-header">
+                                        <h4>ارزیابی و نوشتن نظرات</h4>
+                                    </div>
+                                    <div class="review-wrapper-body">
+
+                                        <div class="row mb-3">
+                                            <div class="col-md-12">
+                                                <div class="rating-opt">
+                                                    <div class="jr-ratenode jr-nomal"></div>
+                                                    <div class="jr-ratenode jr-nomal "></div>
+                                                    <div class="jr-ratenode jr-nomal "></div>
+                                                    <div class="jr-ratenode jr-nomal "></div>
+                                                    <div class="jr-ratenode jr-nomal "></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-sm-6 form-group">
+                                                <input type="text" class="form-control" placeholder="نام*">
+                                            </div>
+                                            <div class="col-sm-6 form-group">
+                                                <input type="email" class="form-control" placeholder="ایمیل*">
+                                            </div>
+                                            <div class="col-sm-12 form-group">
+                                                <textarea class="form-control height-110"
+                                                          placeholder="تجربه خود را برای ما بگویید..."></textarea>
+                                            </div>
+                                            <div class="col-sm-12">
+                                                <button type="button" class="btn btn-primary">ارسال نظرات</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+{% endblock %}

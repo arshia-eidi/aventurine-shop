@@ -1,24 +1,31 @@
-from django.shortcuts import render
-from django.views.generic import ListView
-
-from .models import Product
-
-
-class Products(ListView):
-    template_name = 'products/products_list.html'
-    queryset = Product.objects.all()
-    context_object_name = 'products'
-    ordering = ['-created']
-    paginate_by = 36
+from django.shortcuts import render, get_object_or_404
+from django.views.generic import ListView, DetailView
+from django.core.paginator import Paginator
+from .models import Product, ProductImages, Category
 
 
-    # def get_queryset(self):
-    #     order_by = self.request.GET.get('order_by') or '-created'
-    #     qs = super().get_queryset()
-    #     return qs.order_by(order_by)
+def products_list(request, slug=None):
+    products = Product.objects.all().order_by('-created')
+    categories = Category.objects.filter(is_sub=False)
 
-# def products_list(request, ordering):
-#     products = Product.objects.all()
-#     ordering = [ordering]
-#     context = {'products': products}
-#     return render(request, 'products/products_list.html', context)
+    if slug:
+        category = get_object_or_404(Category, slug=slug)
+        products = products.filter(categories=category)
+
+    paginator = Paginator(products, 36)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
+    context = {'products': products, 'categories': categories, 'page_obj': page_obj}
+    return render(request, 'products/products_list.html', context)
+
+
+class ProductDetail(DetailView):
+    template_name = 'products/product_detail.html'
+    model = Product
+
+    def get_context_data(self, *args, **kwargs):
+        context = super().get_context_data(**kwargs)
+        product = Product.objects.get(pk=self.kwargs['pk'])
+        context['product_images'] = ProductImages.objects.filter(product=product)
+        return context
