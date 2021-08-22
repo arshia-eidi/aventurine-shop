@@ -9,6 +9,7 @@ urlpatterns = [
     path('', views.Home.as_view(), name='home'),
     path('accounts/', include('accounts.urls', namespace='accounts')),
     path('products/', include('products.urls', namespace='products')),
+    path('ckeditor/', include('ckeditor_uploader.urls')),
 ]
 
 if settings.DEBUG:

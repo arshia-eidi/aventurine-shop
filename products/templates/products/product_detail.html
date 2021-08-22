@@ -38,7 +38,7 @@
                         </div>
 
                         <div class="woo_pr_short_desc">
-                            <p>{{ product.description }}</p>
+                            <p>{{ product.description|safe }}</p>
                         </div>
 
                         <div class="woo_pr_price">
@@ -132,7 +132,7 @@
                         <div class="tab-content" id="myTabContent">
                             <div class="tab-pane fade active show" id="description" role="tabpanel"
                                  aria-labelledby="description-tab" aria-expanded="true">
-                                <p>{{ product.description }}</p>
+                                <p>{{ product.description|safe }}</p>
                             </div>
                             <div class="tab-pane fade" id="information" role="tabpanel"
                                  aria-labelledby="information-tab" aria-expanded="false">

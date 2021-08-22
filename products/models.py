@@ -2,6 +2,7 @@ from django.db import models
 from django.urls import reverse
 import os
 import datetime
+from ckeditor_uploader.fields import RichTextUploadingField
 
 current_time = datetime.datetime.now()
 
@@ -36,7 +37,7 @@ class Product(models.Model):
     dimensions = models.CharField(max_length=100, verbose_name='ابعاد', null=True, blank=True)
     main_image = models.ImageField(upload_to=f"products/{current_time.year}/{current_time.month}/",
                                    verbose_name='عکس اصلی')
-    description = models.TextField(verbose_name='توضیحات', null=True, blank=True)
+    description = RichTextUploadingField(verbose_name='توضیحات', null=True, blank=True)
     price = models.PositiveBigIntegerField(verbose_name='قیمت')
     quantity = models.IntegerField(verbose_name='تعداد')
     available = models.BooleanField(default=True, verbose_name='موجودی')

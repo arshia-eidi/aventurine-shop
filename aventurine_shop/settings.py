@@ -25,6 +25,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'sorl.thumbnail',
+    'ckeditor',
+    'ckeditor_uploader',
     # my apps
     'accounts.apps.AccountsConfig',
     'products.apps.ProductsConfig',
@@ -137,3 +139,10 @@ EMAIL_HOST_PASSWORD = 'HISTORICAL_VALUE_REMOVED'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 DEFAULT_FROM_EMAIL = 'HISTORICAL_VALUE_REMOVED'
+
+CKEDITOR_UPLOAD_PATH = "uploads/"
+CKEDITOR_CONFIGS = {
+    'default': {
+        'toolbar': 'full'
+    }
+}
