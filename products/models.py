@@ -4,6 +4,8 @@ import os
 import datetime
 from ckeditor_uploader.fields import RichTextUploadingField
 
+from accounts.models import User
+
 current_time = datetime.datetime.now()
 
 
@@ -63,3 +65,18 @@ class ProductImages(models.Model):
 
     def __str__(self):
         return 'عکس'
+
+
+class Comment(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='ucomment')
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='pcomment')
+    reply = models.ForeignKey('self', on_delete=models.CASCADE, null=True, blank=True, related_name='rcomment')
+    is_reply = models.BooleanField(default=False)
+    body = models.TextField(max_length=400)
+    created = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.user} - {self.body[:30]}'
+
+    class Meta:
+        ordering = ('-created',)

@@ -20,6 +20,7 @@ urlpatterns = [
     path('dashboard/user_address_edit/<int:address_id>', views.user_address_edit, name='user_address_edit'),
     path('dashboard/user_address_delete/<int:address_id>', views.user_address_delete, name='user_address_delete'),
     path('dashboard/user_address_add/<int:user_id>', views.user_address_add, name='user_address_add'),
+    path('dashboard/user_comments', views.user_comments, name='user_comments'),
 
 
 ]

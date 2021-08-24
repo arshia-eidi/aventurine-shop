@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Product, Category, ProductImages
+from .models import Product, Category, ProductImages, Comment
 
 
 class ProductImagesAdmin(admin.StackedInline):
@@ -18,3 +18,6 @@ class ProductAdmin(admin.ModelAdmin):
 class CategoryAdmin(admin.ModelAdmin):
     list_display = ('name', 'is_sub')
     list_filter = ('is_sub',)
+
+
+admin.site.register(Comment)

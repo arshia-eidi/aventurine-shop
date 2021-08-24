@@ -8,6 +8,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import views as auth_views, authenticate, login, logout
 from django.urls import reverse_lazy
 from django.core import validators
+
+from products.models import Comment
 from .forms import UserLoginForm, UserRegistrationForm, PhoneLoginForm, VerifyCodeForm, EditUserForm, AddressForm
 from .models import User, UserAddress
 
@@ -46,7 +48,7 @@ def user_register(request):
         form = UserRegistrationForm(request.POST)
         if form.is_valid():
             cd = form.cleaned_data
-            user = User.objects.create_user(cd['phone'], cd['password'])
+            user = User.objects.create_user(cd['phone'], cd['password'], cd['first_name'], cd['last_name'])
             user.save()
             messages.success(request, 'حساب کاربری شما ساخته شد!', 'success')
             login(request, user, backend='django.contrib.auth.backends.ModelBackend')
@@ -205,3 +207,10 @@ def user_address_add(request, user_id):
         return render(request, 'accounts/user_address_add.html', {'form': form})
     else:
         return redirect('home')
+
+
+@login_required
+def user_comments(request):
+    comments = Comment.objects.filter(user=request.user)
+    return render(request, 'accounts/user_comments.html', {'comments': comments})
+
