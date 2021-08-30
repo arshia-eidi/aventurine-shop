@@ -12,40 +12,41 @@
                             <h4 class="mb-0">نظر های من</h4>
                         </div>
                         <div class="review-wrapper">
-                                    <div class="review-wrapper-header">
-                                        <h4>{{ comments.count }} نظر</h4>
-                                    </div>
-                                    <div class="review-wrapper-body">
-                                        <ul class="review-list">
-                                            {% for comment in comments %}
-                                            <li>
-                                                <div class="reviews-box">
-                                                    <div class="review-body">
-                                                        <div class="review-content">
-                                                            <div class="review-info">
-                                                                <div class="review-comment">
-                                                                    <div class="review-author">
-                                                                        {{ comment.user.first_name }}
-                                                                    </div>
-
+                            <div class="review-wrapper-header">
+                                <h4>{{ comments.count }} نظر</h4>
+                            </div>
+                            <div class="review-wrapper-body">
+                                <ul class="review-list">
+                                    {% for comment in comments %}
+                                        <li>
+                                            <div class="reviews-box">
+                                                <div class="review-body">
+                                                    <div class="review-content">
+                                                        <div class="review-info">
+                                                            <div class="review-comment">
+                                                                <div class="review-author">
+                                                                    {{ comment.user.first_name|default_if_none:"کاربر ناشناس" }}
                                                                 </div>
-                                                                <div class="review-comment-date">
-                                                                    <div class="review-date">
-                                                                        <span>{{ comment.created }}</span>
-                                                                    </div>
+
+                                                            </div>
+                                                            <div class="review-comment-date">
+                                                                <div class="review-date">
+                                                                    <span>{{ comment.created }}</span><br>
+                                                                    <span>{{ comment.product }}</span>
                                                                 </div>
                                                             </div>
-                                                            <p>{{ comment.body }}</p>
                                                         </div>
+                                                        <p>{{ comment.body }}</p>
+                                                        <a href="{% url "accounts:user_comments_delete" comment.id%}"
+                                                           style="color: red;"> حذف کردن آدرس </a>
                                                     </div>
                                                 </div>
-                                            </li>
-                                            {% endfor %}
-                                        </ul>
-                                    </div>
-                                </div>
-
-                        <a href="{% url "accounts:user_address_add" user.id %}"> اضافه کردن آدرس </a>
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
                     </div>
                 </div>
 

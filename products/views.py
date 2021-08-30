@@ -64,3 +64,14 @@ def add_reply(request, product_id, comment_id):
             reply.save()
             messages.success(request, 'کامنت شما ثبت شد!', 'success')
     return redirect('products:product_detail', product.id, product.slug)
+
+
+@login_required
+def user_comments_delete(request, comment_id, product_id):
+    if comment_id:
+        product = get_object_or_404(Product, id=product_id)
+        get_object_or_404(Comment, id=comment_id, user=request.user.id).delete()
+        messages.success(request, 'نظر شما حذف شد!', 'danger')
+        return redirect('products:product_detail', product.id, product.slug)
+    else:
+        return redirect('accounts:dashboard')

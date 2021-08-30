@@ -60,14 +60,6 @@ class UserRegistrationForm(forms.Form):
         widget=forms.TextInput(attrs={'class': 'form-control'}),
         label='تلفن همراه',
     )
-    first_name = forms.CharField(
-        widget=forms.TextInput(attrs={'class': 'form-control'}),
-        label='نام',
-    )
-    last_name = forms.CharField(
-        widget=forms.TextInput(attrs={'class': 'form-control'}),
-        label='نام خانوادگی',
-    )
     password = forms.CharField(
         widget=forms.PasswordInput(attrs={'class': 'form-control'}),
         label='گذرواژه',

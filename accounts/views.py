@@ -48,7 +48,7 @@ def user_register(request):
         form = UserRegistrationForm(request.POST)
         if form.is_valid():
             cd = form.cleaned_data
-            user = User.objects.create_user(cd['phone'], cd['password'], cd['first_name'], cd['last_name'])
+            user = User.objects.create_user(cd['phone'], cd['password'])
             user.save()
             messages.success(request, 'حساب کاربری شما ساخته شد!', 'success')
             login(request, user, backend='django.contrib.auth.backends.ModelBackend')
@@ -214,3 +214,12 @@ def user_comments(request):
     comments = Comment.objects.filter(user=request.user)
     return render(request, 'accounts/user_comments.html', {'comments': comments})
 
+
+@login_required
+def user_comments_delete(request, comment_id):
+    if comment_id:
+        get_object_or_404(Comment, id=comment_id, user=request.user.id).delete()
+        messages.success(request, 'نظر شما حذف شد!', 'danger')
+        return redirect('accounts:user_comments')
+    else:
+        return redirect('accounts:dashboard')

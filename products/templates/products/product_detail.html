@@ -190,28 +190,32 @@
                                     <div class="review-wrapper-body">
                                         <ul class="review-list">
                                             {% for comment in comments %}
-                                            <li>
-                                                <div class="reviews-box">
-                                                    <div class="review-body">
-                                                        <div class="review-content">
-                                                            <div class="review-info">
-                                                                <div class="review-comment">
-                                                                    <div class="review-author">
-                                                                        {{ comment.user.first_name }}
-                                                                    </div>
+                                                <li>
+                                                    <div class="reviews-box">
+                                                        <div class="review-body">
+                                                            <div class="review-content">
+                                                                <div class="review-info">
+                                                                    <div class="review-comment">
+                                                                        <div class="review-author">
+                                                                            {{ comment.user.first_name|default_if_none:"کاربر ناشناس" }}
+                                                                        </div>
 
-                                                                </div>
-                                                                <div class="review-comment-date">
-                                                                    <div class="review-date">
-                                                                        <span>{{ comment.created }}</span>
+                                                                    </div>
+                                                                    <div class="review-comment-date">
+                                                                        <div class="review-date">
+                                                                            <span>{{ comment.created }}</span>
+                                                                        </div>
                                                                     </div>
                                                                 </div>
+                                                                <p>{{ comment.body }}</p>
+                                                                {% if comment.user == request.user %}
+                                                                    <a href="{% url "products:user_comments_delete" product.id comment.id %}"
+                                                                       style="color: red;"> حذف کردن آدرس </a>
+                                                                {% endif %}
                                                             </div>
-                                                            <p>{{ comment.body }}</p>
                                                         </div>
                                                     </div>
-                                                </div>
-                                            </li>
+                                                </li>
                                             {% endfor %}
                                         </ul>
                                     </div>
