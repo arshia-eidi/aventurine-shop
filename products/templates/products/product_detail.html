@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-
+{% load jalali_tags %}
 {% block content %}
     <section>
         <div class="container">
@@ -203,7 +203,7 @@
                                                                     </div>
                                                                     <div class="review-comment-date">
                                                                         <div class="review-date">
-                                                                            <span>{{ comment.created }}</span>
+                                                                            <span>{{ comment.created|to_jalali:'%Y/%m/%d' }}</span>
                                                                         </div>
                                                                     </div>
                                                                 </div>
