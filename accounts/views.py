@@ -211,14 +211,14 @@ def user_address_add(request, user_id):
 
 @login_required
 def user_comments(request):
-    comments = Comment.objects.filter(user=request.user)
+    comments = Comment.objects.filter(user=request.user, active=True)
     return render(request, 'accounts/user_comments.html', {'comments': comments})
 
 
 @login_required
 def user_comments_delete(request, comment_id):
     if comment_id:
-        get_object_or_404(Comment, id=comment_id, user=request.user.id).delete()
+        get_object_or_404(Comment, id=comment_id, user=request.user.id, active=True).delete()
         messages.success(request, 'نظر شما حذف شد!', 'danger')
         return redirect('accounts:user_comments')
     else:

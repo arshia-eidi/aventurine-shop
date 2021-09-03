@@ -27,7 +27,7 @@ def products_list(request, slug=None):
 def product_detail(request, id, slug):
     product = Product.objects.get(id=id)
     product_images = ProductImages.objects.filter(product=product)
-    comments = Comment.objects.filter(product=product, is_reply=False)
+    comments = Comment.objects.filter(product=product, is_reply=False, active=True)
     reply_form = AddReplyForm()
 
     if request.method == 'POST':

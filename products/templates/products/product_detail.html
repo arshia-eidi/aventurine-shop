@@ -210,7 +210,7 @@
                                                                 <p>{{ comment.body }}</p>
                                                                 {% if comment.user == request.user %}
                                                                     <a href="{% url "products:user_comments_delete" product.id comment.id %}"
-                                                                       style="color: red;"> حذف کردن آدرس </a>
+                                                                       style="color: red;"> حذف کردن نظر </a>
                                                                 {% endif %}
                                                             </div>
                                                         </div>
@@ -220,8 +220,6 @@
                                         </ul>
                                     </div>
                                 </div>
-
-
                             </div>
                         </div>
                     </div>

@@ -20,4 +20,8 @@ class CategoryAdmin(admin.ModelAdmin):
     list_filter = ('is_sub',)
 
 
-admin.site.register(Comment)
+@admin.register(Comment)
+class CommentAdmin(admin.ModelAdmin):
+    list_display = ('user', 'product', '__body__', 'active')
+    list_editable = ('active',)
+    list_filter = ('active', 'created')

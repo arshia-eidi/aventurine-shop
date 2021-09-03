@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load jalali_tags %}
 
 {% block content %}
     <section class="gray">
@@ -31,14 +32,14 @@
                                                             </div>
                                                             <div class="review-comment-date">
                                                                 <div class="review-date">
-                                                                    <span>{{ comment.created }}</span><br>
+                                                                    <span>{{ comment.created|to_jalali:'%Y/%m/%d' }}</span><br>
                                                                     <span>{{ comment.product }}</span>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <p>{{ comment.body }}</p>
-                                                        <a href="{% url "accounts:user_comments_delete" comment.id%}"
-                                                           style="color: red;"> حذف کردن آدرس </a>
+                                                        <a href="{% url "accounts:user_comments_delete" comment.id %}"
+                                                           style="color: red;"> حذف کردن نظر </a>
                                                     </div>
                                                 </div>
                                             </div>
