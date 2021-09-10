@@ -70,8 +70,6 @@ class ProductImages(models.Model):
 class Comment(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='ucomment', verbose_name='کاربر')
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='pcomment', verbose_name='محصول')
-    reply = models.ForeignKey('self', on_delete=models.CASCADE, null=True, blank=True, related_name='rcomment', verbose_name='ریپلای به')
-    is_reply = models.BooleanField(default=False, verbose_name='ریپلای است')
     body = models.TextField(max_length=400, verbose_name='متن')
     created = models.DateTimeField(auto_now_add=True)
     active = models.BooleanField(default=False, verbose_name='تایید')
