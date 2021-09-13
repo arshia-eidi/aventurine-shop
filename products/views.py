@@ -4,8 +4,8 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.views.generic import ListView, DetailView
 from django.core.paginator import Paginator
 
-from .forms import AddCommentForm
-from .models import Product, ProductImages, Category, Comment
+from .forms import AddCommentForm, AddQuestionForm, AddAnswerForm
+from .models import Product, ProductImages, Category, Comment, Question, Answer
 
 
 def products_list(request, slug=None):
@@ -28,6 +28,9 @@ def product_detail(request, id, slug):
     product = Product.objects.get(id=id)
     product_images = ProductImages.objects.filter(product=product)
     comments = Comment.objects.filter(product=product, active=True)
+    questions = Question.objects.filter(product=product, active=True)
+    answers = Answer.objects.filter(question__product=product)
+    answer_form = AddAnswerForm()
 
     if request.method == 'POST':
         comment_form = AddCommentForm(request.POST)
@@ -41,9 +44,23 @@ def product_detail(request, id, slug):
     else:
         comment_form = AddCommentForm()
 
+    if request.method == 'POST':
+        question_form = AddQuestionForm(request.POST)
+        if question_form.is_valid():
+            new_question = question_form.save(commit=False)
+            new_question.product = product
+            new_question.user = request.user
+            new_question.save()
+            messages.success(request, 'پرسش شما ثبت شد!', 'success')
+            return redirect('products:product_detail', product.id, product.slug)
+    else:
+        question_form = AddQuestionForm()
+
     context = {
-        'product_images': product_images, 'product': product, 'comment_form': comment_form, 'comments': comments
+        'product_images': product_images, 'product': product, 'comment_form': comment_form, 'comments': comments,
+        'question_form': question_form, 'questions': questions, 'answer_form': answer_form, 'answers': answers,
     }
+
     return render(request, 'products/product_detail.html', context)
 
 
@@ -56,3 +73,19 @@ def user_comments_delete(request, comment_id, product_id):
         return redirect('products:product_detail', product.id, product.slug)
     else:
         return redirect('accounts:dashboard')
+
+
+@login_required
+def add_answer(request, product_id, question_id):
+    product = get_object_or_404(Product, id=product_id)
+    question = get_object_or_404(Question, pk=question_id)
+
+    if request.method == 'POST':
+        form = AddAnswerForm(request.POST)
+        if form.is_valid():
+            answer = form.save(commit=False)
+            answer.user = request.user
+            answer.question = question
+            answer.save()
+            messages.success(request, 'پاسخ شما ثبت شد!', 'success')
+    return redirect('products:product_detail', product.id, product.slug)

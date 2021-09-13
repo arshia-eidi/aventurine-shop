@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Product, Category, ProductImages, Comment
+from .models import Product, Category, ProductImages, Comment, Question, Answer
 
 
 class ProductImagesAdmin(admin.StackedInline):
@@ -22,6 +22,20 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Comment)
 class CommentAdmin(admin.ModelAdmin):
-    list_display = ('user', 'product', '__body__', 'active')
+    list_display = ('user', 'body', 'active', 'product')
+    list_editable = ('active',)
+    list_filter = ('active', 'created')
+
+
+@admin.register(Question)
+class QuestionAdmin(admin.ModelAdmin):
+    list_display = ('question', 'active', 'user', 'product')
+    list_editable = ('active',)
+    list_filter = ('active', 'created')
+
+
+@admin.register(Answer)
+class AnswerAdmin(admin.ModelAdmin):
+    list_display = ('answer', 'active', 'question', 'user')
     list_editable = ('active',)
     list_filter = ('active', 'created')

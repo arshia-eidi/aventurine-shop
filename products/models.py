@@ -77,10 +77,39 @@ class Comment(models.Model):
     def __str__(self):
         return f'{self.user} - {self.body[:30]}'
 
-    def __body__(self):
-        return f'{self.body[:30]}'
-
     class Meta:
         ordering = ('-created',)
         verbose_name = 'نظر'
         verbose_name_plural = 'نظرات'
+
+
+class Question(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='uquestion', verbose_name='کاربر')
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='pquestion', verbose_name='محصول')
+    active = models.BooleanField(default=False, verbose_name='تایید')
+    question = models.CharField(max_length=100, verbose_name='پرسش')
+    created = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.question}'
+
+    class Meta:
+        ordering = ('-created',)
+        verbose_name = 'پرسش'
+        verbose_name_plural = 'پرسش ها'
+
+
+class Answer(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='uanswer', verbose_name='کاربر')
+    question = models.ForeignKey(Question, on_delete=models.CASCADE, related_name='qanswer', verbose_name='پرسش')
+    answer = models.CharField(max_length=100, verbose_name='پاسخ')
+    active = models.BooleanField(default=False, verbose_name='تایید')
+    created = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.answer}'
+
+    class Meta:
+        ordering = ('-created',)
+        verbose_name = 'پاسخ'
+        verbose_name_plural = 'پاسخ ها'
