@@ -168,10 +168,22 @@
                                 {% for question in questions %}
                                     <br><br><br><br>
                                     <h4>{{ question.question }}</h4>
+
+                                    {% if question.user == request.user %}
+                                        <a href="{% url "products:user_question_delete" product.id question.id %}"
+                                           style="color: red;"> حذف کردن پرسش </a>
+                                    {% endif %}
+
                                     {% for answer in question.qanswer.all %}
                                         {% if answer.active == True %}
                                             <h6>{{ answer.user.first_name|default_if_none:'کاربر ناشناس' }}</h6>
                                             <p>{{ answer }}</p>
+
+                                            {% if answer.user == request.user %}
+                                                <a href="{% url "products:user_answer_delete" product.id answer.id %}"
+                                                   style="color: red;"> حذف کردن پاسخ </a>
+                                            {% endif %}
+
                                             <hr>
                                         {% endif %}
                                     {% endfor %}

@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load jalali_tags %}
+
+{% block content %}
+    <section class="gray">
+        <div class="container">
+            <div class="row">
+                {% include 'accounts/user_dashboard_sidebar.html' %}
+                <div class="col-lg-8 col-md-9">
+                    <!-- Total Items -->
+                    <div class="card style-2">
+                        <div class="card-header">
+                            <h4 class="mb-0">پرسش های من</h4>
+                        </div>
+                        <div class="review-wrapper">
+                            <div class="review-wrapper-header">
+                                <h4>{{ questions.count }} پرسش</h4>
+                            </div>
+                            <div class="review-wrapper-body">
+                                <ul class="review-list">
+                                    {% for question in questions %}
+                                        <li>
+                                            <div class="reviews-box">
+                                                <div class="review-body">
+                                                    <div class="review-content">
+                                                        <div class="review-info">
+                                                            <div class="review-comment">
+                                                                <div class="review-author">
+                                                                    {{ question.user.first_name|default_if_none:"کاربر ناشناس" }}
+                                                                </div>
+
+                                                            </div>
+                                                            <div class="review-comment-date">
+                                                                <div class="review-date">
+                                                                    <span>{{ question.created|to_jalali:'%Y/%m/%d' }}</span><br>
+                                                                    <span>{{ question.product }}</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <p>{{ question.question }}</p>
+                                                        <a href="{% url "accounts:user_question_delete" question.id %}"
+                                                           style="color: red;"> حذف کردن پرسش </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card style-2">
+                        <div class="card-header">
+                            <h4 class="mb-0">پاسخ های من</h4>
+                        </div>
+                        <div class="review-wrapper">
+                            <div class="review-wrapper-header">
+                                <h4>{{ answers.count }} پاسخ</h4>
+                            </div>
+                            <div class="review-wrapper-body">
+                                <ul class="review-list">
+                                    {% for answer in answers %}
+                                        <li>
+                                            <div class="reviews-box">
+                                                <div class="review-body">
+                                                    <div class="review-content">
+                                                        <div class="review-info">
+                                                            <div class="review-comment">
+                                                                <div class="review-author">
+                                                                    {{ answer.user.first_name|default_if_none:"کاربر ناشناس" }}
+                                                                </div>
+
+                                                            </div>
+                                                            <div class="review-comment-date">
+                                                                <div class="review-date">
+                                                                    <span>{{ answer.created|to_jalali:'%Y/%m/%d' }}</span><br>
+                                                                    <span>{{ answer.product }}</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <p>{{ answer.answer }}</p>
+                                                        <a href="{% url "accounts:user_answers_delete" answer.id %}"
+                                                           style="color: red;"> حذف کردن پاسخ </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,7 +1,6 @@
 from django.urls import path
 from . import views
 
-
 app_name = 'accounts'
 urlpatterns = [
     path('login/', views.user_login, name='login'),
@@ -22,5 +21,9 @@ urlpatterns = [
     path('dashboard/user_address_add/<int:user_id>', views.user_address_add, name='user_address_add'),
     path('dashboard/user_comments', views.user_comments, name='user_comments'),
     path('dashboard/user_comment_delete/<int:comment_id>', views.user_comments_delete, name='user_comments_delete'),
+    path('dashboard/user_questions_and_answers', views.user_questions_and_answers,
+         name='user_questions_and_answers'),
+    path('dashboard/user_question_delete/<int:question_id>', views.user_questions_delete, name='user_question_delete'),
+    path('dashboard/user_answer_delete/<int:answer_id>', views.user_answers_delete, name='user_answers_delete')
 
 ]

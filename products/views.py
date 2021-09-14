@@ -1,9 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, get_object_or_404, redirect
-from django.views.generic import ListView, DetailView
 from django.core.paginator import Paginator
-
 from .forms import AddCommentForm, AddQuestionForm, AddAnswerForm
 from .models import Product, ProductImages, Category, Comment, Question, Answer
 
@@ -89,3 +87,25 @@ def add_answer(request, product_id, question_id):
             answer.save()
             messages.success(request, 'پاسخ شما ثبت شد!', 'success')
     return redirect('products:product_detail', product.id, product.slug)
+
+
+@login_required
+def user_question_delete(request, product_id, question_id):
+    if question_id:
+        product = get_object_or_404(Product, id=product_id)
+        get_object_or_404(Question, id=question_id, user=request.user.id).delete()
+        messages.success(request, 'پرسش شما حذف شد!', 'danger')
+        return redirect('products:product_detail', product.id, product.slug)
+    else:
+        return redirect('accounts:dashboard')
+
+
+@login_required
+def user_answer_delete(request, product_id, answer_id):
+    if answer_id:
+        product = get_object_or_404(Product, id=product_id)
+        get_object_or_404(Answer, pk=answer_id, user=request.user.id).delete()
+        messages.success(request, 'پاسخ شما حذف شد!', 'danger')
+        return redirect('products:product_detail', product.id, product.slug)
+    else:
+        return redirect('accounts:dashboard')

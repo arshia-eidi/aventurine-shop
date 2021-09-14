@@ -9,7 +9,7 @@ from django.contrib.auth import views as auth_views, authenticate, login, logout
 from django.urls import reverse_lazy
 from django.core import validators
 
-from products.models import Comment
+from products.models import Comment, Question, Answer
 from .forms import UserLoginForm, UserRegistrationForm, PhoneLoginForm, VerifyCodeForm, EditUserForm, AddressForm
 from .models import User, UserAddress
 
@@ -221,5 +221,32 @@ def user_comments_delete(request, comment_id):
         get_object_or_404(Comment, id=comment_id, user=request.user.id, active=True).delete()
         messages.success(request, 'نظر شما حذف شد!', 'danger')
         return redirect('accounts:user_comments')
+    else:
+        return redirect('accounts:dashboard')
+
+
+@login_required
+def user_questions_and_answers(request):
+    questions = Question.objects.filter(user=request.user, active=True)
+    answers = Answer.objects.filter(user=request.user, active=True)
+    return render(request, 'accounts/user_Q&A.html', {'answers': answers, 'questions': questions})
+
+
+@login_required
+def user_questions_delete(request, question_id):
+    if question_id:
+        get_object_or_404(Question, id=question_id, user=request.user.id, active=True).delete()
+        messages.success(request, 'پرسش شما حذف شد!', 'danger')
+        return redirect('accounts:user_questions_and_answers')
+    else:
+        return redirect('accounts:dashboard')
+
+
+@login_required
+def user_answers_delete(request, answer_id):
+    if answer_id:
+        get_object_or_404(Answer, id=answer_id, user=request.user.id, active=True).delete()
+        messages.success(request, 'پاسخ شما حذف شد!', 'danger')
+        return redirect('accounts:user_questions_and_answers')
     else:
         return redirect('accounts:dashboard')

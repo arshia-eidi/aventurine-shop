@@ -9,4 +9,8 @@ urlpatterns = [
     path('user_comment_delete/<int:product_id>/<int:comment_id>/', views.user_comments_delete,
          name='user_comments_delete'),
     path('add_answer/<int:product_id>/<int:question_id>/', views.add_answer, name='add_answer'),
+    path('user_question_delete/<int:product_id>/<int:question_id>/', views.user_question_delete,
+         name='user_question_delete'),
+    path('user_answer_delete/<int:product_id>/<int:answer_id>/', views.user_answer_delete,
+         name='user_answer_delete'),
 ]
