@@ -1,4 +1,5 @@
 {% load static %}
+{% load render_partial %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,10 +15,10 @@
 <div id="main-wrapper">
 
 
-    {% include "shared/Header.html" %}
+    {% render_partial "header" %}
     {% include "shared/messages.html" %}
     {% block content %}{% endblock %}
-    {% include "shared/Footer.html" %}
+    {% render_partial "footer" %}
 
 </div>
 

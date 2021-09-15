@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load thumbnail %}
+
+{% block content %}
+    <div class="col-lg-8 col-md-12">
+        <div class="row">
+            <div class="col-lg-12 col-md-12">
+                <div class="toolbar toolbar-products">
+                    <div class="toolbar-sorter sorter">
+                        <label class="sorter-label" for="sorter">مرتب سازی</label>
+                        <select id="sorter" data-role="sorter" class="sorter-options">
+                            <option value="position" selected="selected">تاریخ</option>
+                            <option value="name">نام محصول</option>
+                            <option value="price">قیمت</option>
+                        </select>
+                        <a href="#" class="action sorter-action"><i class="ti-arrow-up"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        {% for category in categories %}
+            <div class="btn-group">
+                <a href="{{ category.get_absolute_url }}" class="btn btn-success">{{ category.name }}</a>
+                <button type="button" class="btn btn-danger dropdown-toggle dropdown-toggle-split"
+                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
+                <div class="dropdown-menu">
+                    {% for sub in category.scategory.all %}
+                        <a class="dropdown-item" href="{{ sub.get_absolute_url }}">{{ sub.name }}</a>
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+        <br><br><br>
+
+        <div class="row">
+            {% for product in products %}
+                <!-- Single Item -->
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="woo_product_grid">
+                        <div class="woo_product_thumb">
+                            {% thumbnail product.main_image "400x400" as image %}
+                                <img src="{{ image.url }}" class="img-fluid" alt="">
+                            {% endthumbnail %}
+                        </div>
+                        <div class="woo_product_caption center">
+                            <div class="woo_title">
+                                <h4 class="woo_pro_title"><a
+                                        href="{% url 'products:product_detail' product.pk product.slug %}">{{ product.title }}</a>
+                                </h4>
+                            </div>
+                            <div class="woo_price">
+                                <h6>{{ product.price }} تومان</h6>
+                            </div>
+                        </div>
+                        <div class="woo_product_cart hover">
+                            <ul>
+                                <li><a href="{% url 'products:product_detail' product.pk product.slug %}"
+                                       class="woo_cart_btn btn_view"><i
+                                        class="ti-shopping-cart"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            {% endfor %}
+        </div>
+
+
+        <div class="row">
+            <div class="col-lg-12">
+                <nav aria-label="Page navigation example">
+                    <ul class="pagination">
+                        {% if page_obj.has_previous %}
+                            <li class="page-item right">
+                                <a class="page-link" href="?page=1"
+                                   aria-label="Previous">
+                                    <span aria-hidden="true"><i class="ti-arrow-right ml-1"></i>اول</span>
+                                </a>
+                            </li>
+                        {% else %}
+                            <a class="hidden"></a>
+                        {% endif %}
+
+                        {% if page_obj.number|add:'-4' > 1 %}
+                            <li class="page-item"><a class="page-link"
+                                                     href="?page={{ page_obj.number|add:'-5' }}">...</a>
+                            </li>
+                        {% endif %}
+
+                        {% for i in page_obj.paginator.page_range %}
+                            {% if page_obj.number == i %}
+                                <li class="page-item active" aria-current="page">
+              <span class="page-link">
+                {{ i }}
+                <span class="sr-only">(current)</span>
+              </span>
+                                </li>
+                            {% elif i > page_obj.number|add:'-5' and i < page_obj.number|add:'5' %}
+                                <li class="page-item"><a class="page-link" href="?page={{ i }}">{{ i }}</a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.paginator.num_pages > page_obj.number|add:'4' %}
+                            <li class="page-item"><a class="page-link"
+                                                     href="?page={{ page_obj.number|add:'5' }}">&hellip;</a>
+                            </li>
+                        {% endif %}
+
+                        {% if page_obj.has_next %}
+                            <li class="page-item left">
+                                <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}"
+                                   aria-label="Next">
+                                    <span aria-hidden="true"><i class="ti-arrow-left ml-1"></i>آخر</span>
+                                </a>
+                            </li>
+                        {% else %}
+                            <a class="hidden"></a>
+                        {% endif %}
+
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+{% endblock %}

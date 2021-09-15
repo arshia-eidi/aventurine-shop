@@ -27,6 +27,8 @@ INSTALLED_APPS = [
     'sorl.thumbnail',
     'ckeditor',
     'ckeditor_uploader',
+    'django_render_partial',
+    'django.contrib.postgres',
     # my apps
     'accounts.apps.AccountsConfig',
     'products.apps.ProductsConfig',

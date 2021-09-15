@@ -6,7 +6,10 @@ from . import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.Home.as_view(), name='home'),
+    path('', views.home, name='home'),
+    path('header/', views.header, name='header'),
+    path('footer/', views.footer, name='footer'),
+    path('search/', views.search, name='search'),
     path('accounts/', include('accounts.urls', namespace='accounts')),
     path('products/', include('products.urls', namespace='products')),
     path('ckeditor/', include('ckeditor_uploader.urls')),
