@@ -29,10 +29,11 @@ INSTALLED_APPS = [
     'ckeditor_uploader',
     'django_render_partial',
     'django.contrib.postgres',
+    'jalali_date',
     # my apps
     'accounts.apps.AccountsConfig',
     'products.apps.ProductsConfig',
-    'jalali_date',
+    'cart.apps.CartConfig',
 ]
 
 MIDDLEWARE = [

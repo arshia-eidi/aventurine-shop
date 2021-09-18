@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load thumbnail %}
+{% block content %}
+
+
+    <section>
+        <div class="container">
+            <div class="row">
+
+                <div class="col-lg-8 col-md-12 col-sm-12 col-12">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                            <tr>
+                                <th scope="col">محصول</th>
+                                <th scope="col">قیمت</th>
+                                <th scope="col">تعداد</th>
+                                <th scope="col">جمع</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for item in cart %}
+                                <tr>
+                                    <td>
+                                        <div class="tbl_cart_product">
+                                            <div class="tbl_cart_product_thumb">
+                                                {% thumbnail item.product.main_image "400x400" as image %}
+                                                    <img src="{{ image.url }}" class="img-fluid" alt="">
+                                                {% endthumbnail %}
+                                            </div>
+                                            <div class="tbl_cart_product_caption">
+                                                <h5 class="tbl_pr_title"><a
+                                                        href="{% url 'products:product_detail' item.product.id item.product.slug %}">
+                                                    {{ item.product }}
+                                                </a>
+                                                </h5>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><h4 class="tbl_org_price">{{ item.price }} تومان</h4></td>
+                                    <td>
+                                        <p class="tbl_quan">
+                                            {% if item.quantity != 1 %}
+                                                <a href="{% url 'cart:cart_remove_one' item.product.id %}"> کم کردن</a>
+                                            {% endif %}
+
+                                            {{ item.quantity }}
+
+                                            {% if item.quantity < item.product.quantity %}
+                                                <a href="{% url 'cart:cart_add' item.product.id %}">زیاد کردن </a>
+                                            {% endif %}
+                                        </p>
+
+                                    </td>
+                                    <td>
+                                        <div class="tbl_pr_action">
+                                            <h5 class="tbl_total_price">{{ item.total_price }} تومان</h5>
+                                            <a href="{% url 'cart:cart_remove' item.product.id %}" class="tbl_remove"><i
+                                                    class="ti-close"></i></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-12 col-sm-12 col-12">
+                    <div class="cart_detail_box mb-4">
+                        <div class="card-body">
+                            <ul class="list-group list-group-sm list-group-flush-y list-group-flush-x">
+                                <li class="list-group-item d-flex">
+                                    <h5 class="mb-0">خلاصه سفارش</h5>
+                                </li>
+                                <p>کالا ({{ cart.get_total_quantity }})</p>
+                                <li class="list-group-item d-flex font-size-lg font-weight-bold">
+                                    <span>جمع کل</span> <span class="mr-auto font-size-sm">{{ cart.get_total_price }} تومان</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <a class="btn btn-block btn-dark mb-2" href="#">ادامه به پرداخت</a>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+{% endblock %}

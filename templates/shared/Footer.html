@@ -1,3 +1,4 @@
+{% load thumbnail %}
 <!-- ============================ Footer Start ================================== -->
 <footer class="dark-footer skin-dark-footer style-2">
     <div class="before-footer">
@@ -150,48 +151,34 @@
         <div class="right-ch-sideBar" id="side-scroll">
 
             <div class="cart_select_items">
-                <!-- Single Item -->
-                <div class="cart_selected_single">
-                    <div class="cart_selected_single_thumb">
-                        <a href="#"><img src="assets/img/product.jpg" class="img-fluid" alt=""/></a>
+                {% for item in cart %}
+                    <!-- Single Item -->
+                    <div class="cart_selected_single">
+                        <div class="cart_selected_single_thumb">
+                            {% thumbnail item.product.main_image "400x400" as image %}
+                                <img src="" class="img-fluid" alt="">
+                                <a href="{% url 'products:product_detail' item.product.id item.product.slug %}"><img
+                                        src="{{ image.url }}" class="img-fluid" alt="{{ item.product.title }}"/></a>
+                            {% endthumbnail %}
+
+                        </div>
+                        <div class="cart_selected_single_caption">
+                            <h4 class="product_title">{{ item.product }} ({{ item.quantity }})</h4>
+                            <span class="numberof_item">{{ item.total_price }} تومان</span>
+                            <a href="{% url 'cart:cart_remove' item.product.id %}" class="text-danger">حذف</a>
+                        </div>
                     </div>
-                    <div class="cart_selected_single_caption">
-                        <h4 class="product_title">قورباغه‌ات را قورت بده</h4>
-                        <span class="numberof_item">25000 تومان</span>
-                        <a href="#" class="text-danger">حذف</a>
-                    </div>
-                </div>
-                <!-- Single Item -->
-                <div class="cart_selected_single">
-                    <div class="cart_selected_single_thumb">
-                        <a href="#"><img src="assets/img/product.jpg" class="img-fluid" alt=""/></a>
-                    </div>
-                    <div class="cart_selected_single_caption">
-                        <h4 class="product_title">قورباغه‌ات را قورت بده</h4>
-                        <span class="numberof_item">25000 تومان</span>
-                        <a href="#" class="text-danger">حذف</a>
-                    </div>
-                </div>
-                <!-- Single Item -->
-                <div class="cart_selected_single">
-                    <div class="cart_selected_single_thumb">
-                        <a href="#"><img src="assets/img/product.jpg" class="img-fluid" alt=""/></a>
-                    </div>
-                    <div class="cart_selected_single_caption">
-                        <h4 class="product_title">قورباغه‌ات را قورت بده</h4>
-                        <span class="numberof_item">25000 تومان</span>
-                        <a href="#" class="text-danger">حذف</a>
-                    </div>
-                </div>
+                {% endfor %}
             </div>
 
             <div class="cart_subtotal">
-                <h6>جمع کل<span class="theme-cl">75000 تومان</span></h6>
+                <h6>جمع کل<span class="theme-cl">{{ cart.get_total_price }} تومان</span></h6>
             </div>
 
             <div class="cart_action">
                 <ul>
-                    <li><a href="#" class="btn btn-go-cart btn-theme">مشاهده / ویرایش سبد خرید</a></li>
+                    <li><a href="{% url 'cart:detail' %}" class="btn btn-go-cart btn-theme">مشاهده / ویرایش سبد خرید</a>
+                    </li>
                     <li><a href="#" class="btn btn-checkout">اکنون پرداخت کنید</a></li>
                 </ul>
             </div>

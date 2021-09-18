@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.db.models.functions import Greatest
 from django.contrib.postgres.search import TrigramSimilarity
 from .forms import SearchForm
+from cart.cart import Cart
 from products.models import Product, Category
 
 
@@ -12,13 +13,14 @@ def home(request):
 
 def header(request, *args, **kwargs):
     products = Product.objects.all()
+    cart = Cart(request)
     form = SearchForm()
     if 'search' in request.GET:
         form = SearchForm(request.GET)
         if form.is_valid():
             data = form.cleaned_data['search']
 
-    context = {'form': form}
+    context = {'form': form, 'cart': cart}
     return render(request, 'shared/Header.html', context)
 
 
@@ -37,5 +39,6 @@ def search(request):
 
 
 def footer(request, *args, **kwargs):
-    context = {}
+    cart = Cart(request)
+    context = {'cart': cart}
     return render(request, 'shared/Footer.html', context)

@@ -15,8 +15,9 @@
                     <div class="sp-wrap sp-non-touch" style="display: inline-block;">
 
 
-                        <div class="sp-large"><img
-                                src="{{ product.main_image.url }}" alt=""></div>
+                        <div class="sp-large">
+                            <img src="{{ product.main_image.url }}" alt="">
+                        </div>
                     </div>
                 </div>
 
@@ -33,7 +34,7 @@
 
                         <div class="woo_pr_reviews">
                             <div class="woo_pr_total_reviews">
-                                <a href="#">(124 نظرات)</a>
+                                <a href="#">({{ comments.count }} نظرات)</a>
                             </div>
                         </div>
 
@@ -91,13 +92,12 @@
 
 
                         <div class="woo_btn_action">
-                            <div class="col-12 col-lg-auto">
-                                <input type="number" class="form-control qua_pr mb-2" value="1">
-                            </div>
-                            <div class="col-12 col-lg-auto">
-                                <button type="submit" class="btn btn-block btn-dark mb-2">افزودن به سبد خرید <i
-                                        class="ti-shopping-cart-full mr-2"></i></button>
-                            </div>
+                                <div class="col-12 col-lg-auto">
+                                    <a href="{% url 'cart:cart_add' product.id %}" type="submit" class="btn btn-block btn-dark mb-2">افزودن به سبد خرید <i
+                                            class="ti-shopping-cart-full mr-2"></i></a>
+                                </div>
+
+
                             <div class="col-12 col-lg-auto">
                                 <button class="btn btn-gray btn-block mb-2" data-toggle="button">مورد علاقه <i
                                         class="ti-heart mr-2"></i></button>

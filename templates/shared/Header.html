@@ -37,18 +37,18 @@
                                    aria-expanded="false" aria-controls="mySearch"><i class="ti-search"></i></a>
                             </div>
                         </div>
-                        {% if request.user.is_authenticated %}
+
                             <div class="single_shop_cart">
                                 <div class="ss_cart_left">
                                     <a href="#" onclick="openRightMenu()" class="cart_box"><span
-                                            class="qut_counter">0</span><i class="ti-shopping-cart"></i></a>
+                                            class="qut_counter">{{ cart.get_total_quantity }}</span><i class="ti-shopping-cart"></i></a>
                                 </div>
                                 <div class="ss_cart_content">
                                     <strong>سبد خرید من</strong>
-                                    <span>100 تومان</span>
+                                    <span>{{ cart.get_total_price }} تومان </span>
                                 </div>
                             </div>
-                        {% endif %}
+
                     </div>
 
 
@@ -64,18 +64,18 @@
                             </div>
                         </div>
 
-                        {% if request.user.is_authenticated %}
-                            <div class="single_shop_cart">
-                                <div class="ss_cart_left">
-                                    <a href="#" onclick="openRightMenu()" class="cart_box"><span
-                                            class="qut_counter">0</span><i class="ti-shopping-cart"></i></a>
-                                </div>
-                                <div class="ss_cart_content">
-                                    <strong>سبد خرید من</strong>
-                                    <span>100 تومان</span>
-                                </div>
+
+                        <div class="single_shop_cart">
+                            <div class="ss_cart_left">
+                                <a href="#" onclick="openRightMenu()" class="cart_box"><span
+                                        class="qut_counter">{{ cart.get_total_quantity }}</span><i class="ti-shopping-cart"></i></a>
                             </div>
-                        {% endif %}
+                            <div class="ss_cart_content">
+                                <strong>سبد خرید من</strong>
+                                <span>{{ cart.get_total_price }} تومان</span>
+                            </div>
+                        </div>
+
 
                     </div>
                     <form action="{% url 'search' %}">
