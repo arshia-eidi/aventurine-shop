@@ -26,7 +26,7 @@ def header(request, *args, **kwargs):
 
 def search(request):
     # get data of search form
-    data = request.GET.get('search')
+    data = request.GET['search']
     print(data)
     # search on prdocuts
     products = Product.objects.all().annotate(similarity=Greatest(

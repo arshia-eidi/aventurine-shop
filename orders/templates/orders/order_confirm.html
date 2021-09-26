@@ -1,0 +1,306 @@
+{% extends 'base.html' %}
+{% load thumbnail %}
+{% block content %}
+    <section>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 col-md-12">
+                    <div class="list-group list-group-sm mb-5">
+                        <div class="list-group-item">
+                            <div class="custom-control">
+                                <h6 class="custom-control-label font-size-sm text-body text-nowrap">
+                                    <img src="https://img.icons8.com/material-outlined/24/000000/address.png"/>
+                                    آدرس تحویل سفارش
+                                </h6>
+                            </div>
+                        </div>
+                        <div class="list-group-item">
+                            {% if address_values %}
+                                <form class="table-responsive mb-6" method="get">
+                                    <table class="table table-bordered table-sm table-hover mb-0">
+                                        <tbody>
+                                        {% for id,address in choice_address.fields.addresses.choices %}
+                                            {{ address|safe }}
+                                        {% endfor %}
+                                        </tbody>
+                                    </table>
+                                    <input type="submit" value="انتخاب آدرس">
+                                </form>
+                                {% if order_address %}
+                                    <p>
+                                        آدرس: {{ order_address.state }}, {{ order_address.city }}, {{ order_address.address }}</p>
+                                    <p>کد پستی: {{ order_address.postal_code }}</p>
+                                    <p>شماره تماس: {{ order_address.phone }}</p>
+                                    <p>{{ order_address.state }}, {{ order_address.city }}, {{ order_address.address }}</p>
+                                    <img src="https://img.icons8.com/plumpy/24/000000/person-male--v2.png">
+                                    <span>{{ order_address.first_name }} {{ order_address.last_name }}</span>
+                                {% else %}
+                                    <p>لطفا یک آدرس انتخاب کنید</p>
+                                {% endif %}
+                            {% else %}
+                                <h3>لطفا یک آدرس وارد کنید.</h3>
+                            {% endif %}
+
+
+
+
+                            <a href="javascript:void(0);" data-toggle="modal" data-target="#viewform-over"
+                               class="woo_cart_btn btn_cart" style="display: block;">
+                                + افزودن آدرس
+                            </a>
+
+                        </div>
+
+
+                        <div class="modal fade" id="viewform-over" tabindex="-1" role="dialog"
+                             aria-labelledby="add-payment"
+                             aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered" role="document">
+                                <div class="modal-content" id="view-product">
+                                    <span class="mod-close" data-dismiss="modal" aria-hidden="true"><i
+                                            class="ti-close"></i></span>
+                                    <div class="modal-body">
+
+
+                                        <div class="row align-items-center">
+                                            <!-- Total Items -->
+                                            <div class="card style-2">
+                                                <div class="card-header">
+                                                    <h4 class="mb-lg-3">جزئیات حساب</h4>
+                                                </div>
+                                                <div class="card-body">
+
+                                                    <form class="submit-page" method="post">
+                                                        {% csrf_token %}
+                                                        <div class="row">
+
+                                                            <div class="col-12 col-md-6">
+                                                                <div class="form-group">
+                                                                    <label>نام</label>
+                                                                    {{ add_address_form.first_name }}
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-12 col-md-6">
+                                                                <div class="form-group">
+                                                                    <label>نام خانوادگی</label>
+                                                                    {{ add_address_form.last_name }}
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-12 col-md-6">
+                                                                <div class="form-group">
+                                                                    <label>استان</label>
+                                                                    {{ add_address_form.state }}
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-12 col-md-6">
+                                                                <div class="form-group">
+                                                                    <label>شهر</label>
+                                                                    {{ add_address_form.city }}
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-12 col-md-6">
+                                                                <div class="form-group">
+                                                                    <label>نشانی دقیق</label>
+                                                                    {{ add_address_form.address }}
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-12 col-md-6">
+                                                                <div class="form-group">
+                                                                    <label>کد پستی</label>
+                                                                    {{ add_address_form.postal_code }}
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-12 col-md-6">
+                                                                <div class="form-group">
+                                                                    <label>شماره تلفن گیرنده</label>
+                                                                    {{ add_address_form.phone }}
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-12">
+                                                                <button class="btn btn-dark" type="submit">ذخیره
+                                                                    تغییرات
+                                                                </button>
+                                                            </div>
+
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {% if first_name and last_name %}
+                    {% else %}
+                        <div class="list-group list-group-sm mb-5">
+                        <div class="list-group-item">
+                            <div class="custom-control">
+                                <h6 class="custom-control-label font-size-sm text-body text-nowrap">
+                                    <img
+                                            src="https://img.icons8.com/material-outlined/24/000000/purchase-order.png"/>
+                                    جزییات حساب
+                                </h6>
+                            </div>
+                        </div>
+
+                            <div class="list-group-item">
+                                <form class="submit-page" method="post">
+                                {% csrf_token %}
+                                <div class="row">
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label>نام</label>
+                                            {{ user_form.first_name }}
+                                            <p class="red">*اجباری</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label>نام خانوادگی</label>
+                                            {{ user_form.last_name }}
+                                            <p class="red">*اجباری</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label>ایمیل</label>
+                                            {{ user_form.email }}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <button class="btn btn-dark" type="submit">ذخیره تغییرات</button>
+                                    </div>
+
+                                </div>
+                            </form>
+                            </div>
+                    </div>
+                    {% endif %}
+
+
+
+                    <div class="list-group list-group-sm mb-5">
+                        <div class="list-group-item">
+                            <div class="custom-control">
+                                <h6 class="custom-control-label font-size-sm text-body text-nowrap">
+                                    <img
+                                            src="https://img.icons8.com/material-outlined/24/000000/purchase-order.png"/>
+                                    سفارشات
+                                </h6>
+                            </div>
+                        </div>
+
+                            <div class="list-group-item">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+                                {% if cart.cart %}
+                                <div class="table-responsive">
+                                        <table class="table">
+                                            <thead>
+                                            <tr>
+                                                <th scope="col">محصول</th>
+                                                <th scope="col">تعداد</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            {% for item in cart %}
+                                                <tr>
+                                                    <td>
+                                                        <div class="tbl_cart_product">
+                                                            <div class="tbl_cart_product_thumb">
+                                                                {% thumbnail item.product.main_image "400x400" as image %}
+                                                                    <img src="{{ image.url }}" class="img-fluid" alt="">
+                                                                {% endthumbnail %}
+                                                            </div>
+                                                            <div class="tbl_cart_product_caption">
+                                                                <h5 class="tbl_pr_title">{{ item.product }}</h5>
+
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <h4 class="tbl_org_price">{{ item.quantity }}</h4>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                 {% else %}
+                                    <h3>سبد خرید شما خالی است!</h3>
+                                {% endif %}
+
+
+                                </div>
+                            </div>
+                    </div>
+
+
+                </div>
+
+
+
+
+
+
+
+
+                <div class="col-12 col-md-12 col-lg-4">
+                    <div class="cart_detail_box mb-4">
+                        <div class="card-body">
+                            <ul class="list-group list-group-sm list-group-flush-y list-group-flush-x">
+
+
+                                <li class="list-group-item d-flex">
+                                    <span>قیمت کالا ها ({{ cart.get_total_quantity }})</span>
+                                    <span class="mr-auto font-size-sm">{{ cart.get_total_price }} تومان</span>
+                                </li>
+
+                                <li class="list-group-item d-flex">
+                                    <span class="red">تخفیف کالاها</span>
+                                    <span class="red mr-auto font-size-sm">(۴٪) ۷,۱۰۰ تومان</span>
+
+                                </li>
+
+                                <li class="list-group-item d-flex">
+                                    <span>هزینه ارسال</span>
+                                    <span class="mr-auto font-size-sm">20,000 تومان</span>
+                                </li>
+
+                                <li class="list-group-item d-flex font-size-lg font-weight-bold">
+                                    <span>قیمت کل</span>
+                                    <span class="mr-auto font-size-sm">{{ cart.get_total_price }} تومان</span>
+                                </li>
+                                <li class="list-group-item font-size-sm text text-gray-500">
+                                    هزینه ارسال سفارشات بیش از 200,000 تومان رایگان است *
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    {% if order_address and cart.cart and last_name and last_name %}
+                        <a class="btn btn-block btn-dark mb-2" href="{% url 'orders:order_create' %}">ادامه به
+                            پرداخت</a>
+                    {% else %}
+                        <a class="btn btn-block btn-dark mb-2 disabled">ادامه به پرداخت</a>
+                    {% endif %}
+                    <a class="px-0 text-body" href="{% url 'home' %}"><i class="ti-back-right ml-2"></i> ادامه خرید</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
