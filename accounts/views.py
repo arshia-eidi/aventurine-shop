@@ -1,7 +1,4 @@
-from random import randint
-
 from django.utils.text import slugify
-from kavenegar import *
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect, get_object_or_404
@@ -10,7 +7,7 @@ from django.urls import reverse_lazy
 from django.core import validators
 
 from products.models import Comment, Question, Answer
-from .forms import UserLoginForm, UserRegistrationForm, PhoneLoginForm, VerifyCodeForm, EditUserForm, AddressForm
+from .forms import UserLoginForm, UserRegistrationForm, EditUserForm, AddressForm
 from .models import User, UserAddress
 
 
@@ -67,41 +64,6 @@ def user_logout(request):
 
 def forgot_password(request):
     return render(request, 'accounts/forgot_password.html')
-
-
-def phone_login(request):
-    if request.method == 'POST':
-        form = PhoneLoginForm(request.POST)
-        if form.is_valid():
-            global phone, rand_num
-            phone = f"0{form.cleaned_data['phone']}"
-            rand_num = randint(10000, 99999)
-            api = KavenegarAPI(
-                'HISTORICAL_VALUE_REMOVED')
-            params = {'sender': '', 'receptor': phone, 'message': rand_num}
-            api.sms_send(params)
-            return redirect('accounts:verify')
-    else:
-        form = PhoneLoginForm()
-    return render(request, 'accounts/get_phone.html', {'form': form})
-
-
-# get verify code
-def verify(request):
-    if request.method == 'POST':
-        form = VerifyCodeForm(request.POST)
-        if form.is_valid():
-            if rand_num == form.cleaned_data['code']:
-                user = User.objects.get(phone=phone)
-                login(request, user)
-                messages.success(request, 'شما با موفقیت وارد حساب خود شدید!', 'success')
-                return redirect('home')
-            else:
-                messages.error(request, 'کد اشتباه است!')
-    else:
-        form = VerifyCodeForm()
-    context = {'form': form}
-    return render(request, 'accounts/verify.html', context)
 
 
 # this get email for sending password change link

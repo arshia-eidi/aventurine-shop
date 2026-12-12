@@ -15,34 +15,25 @@
                             </div>
                         </div>
                         <div class="list-group-item">
-                            {% if address_values %}
-                                <form class="table-responsive mb-6" method="get">
-                                    <table class="table table-bordered table-sm table-hover mb-0">
-                                        <tbody>
-                                        {% for id,address in choice_address.fields.addresses.choices %}
-                                            {{ address|safe }}
+                            {% if addresses %}
+                                <form id="checkout-order" class="table-responsive mb-6" method="post" action="{% url 'orders:order_create' %}">
+                                    {% csrf_token %}
+                                    <fieldset>
+                                        <legend class="font-size-sm">آدرس تحویل را انتخاب کنید</legend>
+                                        {% for address in addresses %}
+                                            <div class="mb-2">
+                                                <label>
+                                                    <input type="radio" name="shipping" value="{{ address.pk }}" required>
+                                                    {{ address.first_name }} {{ address.last_name }}:
+                                                    {{ address.state }}، {{ address.city }}، {{ address.address }}
+                                                </label>
+                                            </div>
                                         {% endfor %}
-                                        </tbody>
-                                    </table>
-                                    <input type="submit" value="انتخاب آدرس">
+                                    </fieldset>
                                 </form>
-                                {% if order_address %}
-                                    <p>
-                                        آدرس: {{ order_address.state }}, {{ order_address.city }}, {{ order_address.address }}</p>
-                                    <p>کد پستی: {{ order_address.postal_code }}</p>
-                                    <p>شماره تماس: {{ order_address.phone }}</p>
-                                    <p>{{ order_address.state }}, {{ order_address.city }}, {{ order_address.address }}</p>
-                                    <img src="https://img.icons8.com/plumpy/24/000000/person-male--v2.png">
-                                    <span>{{ order_address.first_name }} {{ order_address.last_name }}</span>
-                                {% else %}
-                                    <p>لطفا یک آدرس انتخاب کنید</p>
-                                {% endif %}
                             {% else %}
                                 <h3>لطفا یک آدرس وارد کنید.</h3>
                             {% endif %}
-
-
-
 
                             <a href="javascript:void(0);" data-toggle="modal" data-target="#viewform-over"
                                class="woo_cart_btn btn_cart" style="display: block;">
@@ -71,6 +62,7 @@
                                                 <div class="card-body">
 
                                                     <form class="submit-page" method="post">
+                                                        <input type="hidden" name="action" value="address">
                                                         {% csrf_token %}
                                                         <div class="row">
 
@@ -158,6 +150,7 @@
 
                             <div class="list-group-item">
                                 <form class="submit-page" method="post">
+                                    <input type="hidden" name="action" value="profile">
                                 {% csrf_token %}
                                 <div class="row">
                                     <div class="col-12 col-md-6">
@@ -271,33 +264,17 @@
                                     <span class="mr-auto font-size-sm">{{ cart.get_total_price }} تومان</span>
                                 </li>
 
-                                <li class="list-group-item d-flex">
-                                    <span class="red">تخفیف کالاها</span>
-                                    <span class="red mr-auto font-size-sm">(۴٪) ۷,۱۰۰ تومان</span>
-
-                                </li>
-
-                                <li class="list-group-item d-flex">
-                                    <span>هزینه ارسال</span>
-                                    <span class="mr-auto font-size-sm">20,000 تومان</span>
-                                </li>
-
                                 <li class="list-group-item d-flex font-size-lg font-weight-bold">
                                     <span>قیمت کل</span>
                                     <span class="mr-auto font-size-sm">{{ cart.get_total_price }} تومان</span>
                                 </li>
-                                <li class="list-group-item font-size-sm text text-gray-500">
-                                    هزینه ارسال سفارشات بیش از 200,000 تومان رایگان است *
-                                </li>
+
                             </ul>
                         </div>
                     </div>
-                    {% if order_address and cart.cart and last_name and last_name %}
-                        <a class="btn btn-block btn-dark mb-2" href="{% url 'orders:order_create' %}">ادامه به
-                            پرداخت</a>
-                    {% else %}
-                        <a class="btn btn-block btn-dark mb-2 disabled">ادامه به پرداخت</a>
-                    {% endif %}
+                    <button class="btn btn-block btn-dark mb-2" type="submit" form="checkout-order"
+                            {% if not addresses or not cart.get_total_quantity %}disabled{% endif %}>ثبت سفارش آزمایشی</button>
+                    <p class="font-size-sm">پرداخت واقعی انجام نمی‌شود.</p>
                     <a class="px-0 text-body" href="{% url 'home' %}"><i class="ti-back-right ml-2"></i> ادامه خرید</a>
                 </div>
             </div>

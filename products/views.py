@@ -23,12 +23,15 @@ def products_list(request, slug=None):
 
 
 def product_detail(request, id, slug):
-    product = Product.objects.get(id=id)
+    product = get_object_or_404(Product, id=id, slug=slug)
     product_images = ProductImages.objects.filter(product=product)
     comments = Comment.objects.filter(product=product, active=True)
     questions = Question.objects.filter(product=product, active=True)
     answers = Answer.objects.filter(question__product=product)
     answer_form = AddAnswerForm()
+
+    if request.method == 'POST' and not request.user.is_authenticated:
+        return redirect('accounts:login')
 
     if request.method == 'POST':
         comment_form = AddCommentForm(request.POST)

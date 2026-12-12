@@ -16,7 +16,7 @@
 
 
                         <div class="sp-large">
-                            <img src="{{ product.main_image.url }}" alt="">
+                            {% if product.main_image %}<img src="{{ product.main_image.url }}" alt="{{ product.title }}">{% endif %}
                         </div>
                     </div>
                 </div>
@@ -39,7 +39,7 @@
                         </div>
 
                         <div class="woo_pr_short_desc">
-                            <p>{{ product.description|safe }}</p>
+                            <p>{{ product.description|linebreaksbr }}</p>
                         </div>
 
                         <div class="woo_pr_price">
@@ -93,8 +93,8 @@
 
                         <div class="woo_btn_action">
                                 <div class="col-12 col-lg-auto">
-                                    <a href="{% url 'cart:cart_add' product.id %}" type="submit" class="btn btn-block btn-dark mb-2">افزودن به سبد خرید <i
-                                            class="ti-shopping-cart-full mr-2"></i></a>
+                                    <form class="d-inline-block" method="post" action="{% url 'cart:cart_add' product.id %}">{% csrf_token %}<button type="submit" class="btn btn-block btn-dark mb-2">افزودن به سبد خرید <i
+                                            class="ti-shopping-cart-full mr-2"></i></button></form>
                                 </div>
 
 
@@ -132,7 +132,7 @@
                         <div class="tab-content" id="myTabContent">
                             <div class="tab-pane fade active show" id="description" role="tabpanel"
                                  aria-labelledby="description-tab" aria-expanded="true">
-                                <p>{{ product.description|safe }}</p>
+                                <p>{{ product.description|linebreaksbr }}</p>
                             </div>
 
                             <div class="tab-pane fade" id="information" role="tabpanel"

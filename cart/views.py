@@ -9,6 +9,7 @@ def detail(request):
     return render(request, 'cart/detail.html', {'cart': cart})
 
 
+@require_POST
 def cart_add(request, product_id):
     cart = Cart(request)
     product = get_object_or_404(Product, id=product_id)
@@ -16,6 +17,7 @@ def cart_add(request, product_id):
     return redirect('cart:detail')
 
 
+@require_POST
 def cart_remove(request, product_id):
     cart = Cart(request)
     product = get_object_or_404(Product, id=product_id)
@@ -23,6 +25,7 @@ def cart_remove(request, product_id):
     return redirect('cart:detail')
 
 
+@require_POST
 def cart_remove_one(request, product_id):
     cart = Cart(request)
     product = get_object_or_404(Product, id=product_id)

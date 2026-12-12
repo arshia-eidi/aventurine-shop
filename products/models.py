@@ -1,13 +1,7 @@
 from django.db import models
 from django.urls import reverse
-import os
-import datetime
-from ckeditor_uploader.fields import RichTextUploadingField
 
 from accounts.models import User
-
-current_time = datetime.datetime.now()
-
 
 class Category(models.Model):
     main_category = models.ForeignKey('self', on_delete=models.CASCADE, related_name='scategory', null=True, blank=True,
@@ -37,9 +31,9 @@ class Product(models.Model):
     weight = models.CharField(max_length=50, verbose_name='وزن', null=True, blank=True)
     size = models.CharField(max_length=50, verbose_name='سایز', null=True, blank=True)
     dimensions = models.CharField(max_length=100, verbose_name='ابعاد', null=True, blank=True)
-    main_image = models.ImageField(upload_to=f"products/{current_time.year}/{current_time.month}/",
+    main_image = models.ImageField(upload_to="products/%Y/%m/",
                                    verbose_name='عکس اصلی')
-    description = RichTextUploadingField(verbose_name='توضیحات', null=True, blank=True)
+    description = models.TextField(verbose_name='توضیحات', null=True, blank=True)
     price = models.PositiveBigIntegerField(verbose_name='قیمت')
     quantity = models.IntegerField(verbose_name='تعداد')
     available = models.BooleanField(default=True, verbose_name='موجودی')
@@ -57,7 +51,7 @@ class Product(models.Model):
 class ProductImages(models.Model):
     product = models.ForeignKey(Product, default=None, on_delete=models.CASCADE, verbose_name='محصول',
                                 related_name='iproduct')
-    images = models.FileField(upload_to=f"products/{current_time.year}/{current_time.month}/", verbose_name='عکس ها')
+    images = models.FileField(upload_to="products/%Y/%m/", verbose_name='عکس ها')
 
     class Meta:
         verbose_name = 'عکس های محصولات'

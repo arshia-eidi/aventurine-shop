@@ -40,26 +40,26 @@
                                         </td>
                                         <td><h4 class="tbl_org_price">{{ item.price }} تومان</h4></td>
                                         <td>
-                                            <p class="tbl_quan">
+                                            <div class="tbl_quan">
                                                 {% if item.quantity != 1 %}
-                                                    <a href="{% url 'cart:cart_remove_one' item.product.id %}"> کم
-                                                        کردن</a>
+                                                    <form class="d-inline-block" method="post" action="{% url 'cart:cart_remove_one' item.product.id %}">{% csrf_token %}<button type="submit"> کم
+                                                        کردن</button></form>
                                                 {% endif %}
 
                                                 {{ item.quantity }}
 
                                                 {% if item.quantity < item.product.quantity %}
-                                                    <a href="{% url 'cart:cart_add' item.product.id %}">زیاد کردن </a>
+                                                    <form class="d-inline-block" method="post" action="{% url 'cart:cart_add' item.product.id %}">{% csrf_token %}<button type="submit">زیاد کردن </button></form>
                                                 {% endif %}
-                                            </p>
+                                            </div>
 
                                         </td>
                                         <td>
                                             <div class="tbl_pr_action">
                                                 <h5 class="tbl_total_price">{{ item.total_price }} تومان</h5>
-                                                <a href="{% url 'cart:cart_remove' item.product.id %}"
+                                                <form class="d-inline-block" method="post" action="{% url 'cart:cart_remove' item.product.id %}">{% csrf_token %}<button type="submit"
                                                    class="tbl_remove"><i
-                                                        class="ti-close"></i></a>
+                                                        class="ti-close"></i></button></form>
                                             </div>
                                         </td>
                                     </tr>

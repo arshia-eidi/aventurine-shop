@@ -24,7 +24,7 @@
 
                                     <div class="col-12">
                                         <div class="form-group">
-                                            <label>eaed</label>
+                                            <label>ایمیل</label>
                                             <p>{{ user.email|default_if_none:"-" }}</p>
                                         </div>
                                     </div>
@@ -40,6 +40,16 @@
                                 </div>
 
                             </form>
+                            <h5>جزئیات سفارش شماره {{ order.pk }}</h5>
+                            <p>آدرس: {{ order.address.city }}، {{ order.address.address }}</p>
+                            <ul>
+                                {% for item in order_items %}
+                                    <li>{{ item.product.title }} × {{ item.quantity }}: {{ item.get_cost }} تومان</li>
+                                {% endfor %}
+                            </ul>
+                            <p>جمع: {{ order.get_total_price }} تومان</p>
+                            {% if not order.paid %}<p>سفارش آزمایشی است، پرداختی انجام نشده است.</p>{% endif %}
+
                         </div>
                     </div>
                 </div>

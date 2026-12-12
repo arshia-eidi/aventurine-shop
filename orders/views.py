@@ -1,96 +1,77 @@
 from django.contrib import messages
-from django.http import HttpResponse
-from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
-from django.urls import reverse_lazy
-from django.views.generic import CreateView
-from django.utils.html import format_html
-from cart.cart import Cart
+from django.db import transaction
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
+
 from accounts.forms import AddressForm, EditUserForm
-from accounts.models import UserAddress, User
-from .forms import ChoiceAddress
-from .models import Order, OrderItem
+from accounts.models import UserAddress
 from cart.cart import Cart
+
+from .models import Order, OrderItem
 
 
 @login_required
 def order_confirm(request):
-    cart = Cart(request)
-    user = get_object_or_404(User, id=request.user.id)
-    first_name = request.user.first_name
-    last_name = request.user.last_name
-    addresses = request.user.user_address.all()
-    choice_address = ChoiceAddress()
-    address_values = []
-    for address in addresses:
-        address_values.append(tuple((address.id, format_html(
-            f"""<tr><td><div class="custom-control custom-radio"><input class="custom-control-input" id="{address.id}" name="shipping" value="{address.id}" type="radio"><label class="custom-control-label text-body text-nowrap" for="{address.id}">{address.state}, {address.city}</label></div></td><td>{address.address}</td><td>شماره تماس: {address.phone}</td><td>کد پستی: {address.postal_code}</td><td>{address.first_name} {address.last_name}</td></tr>"""
-        ))))
-    choice_address.fields['addresses'].choices = address_values
-
-
+    add_address_form = AddressForm()
+    user_form = EditUserForm(instance=request.user)
     if request.method == 'POST':
-        add_address_form = AddressForm(request.POST)
-        if add_address_form.is_valid():
-            new_address = add_address_form.save(commit=False)
-            new_address.user = request.user
-            new_address.save()
-            messages.success(request, 'نشانی جدید اضافه شد!', 'success')
-            return redirect('orders:order_confirm')
-    else:
-        add_address_form = AddressForm()
-
-
-    if request.method == 'POST':
-        user_form = EditUserForm(request.POST, instance=user)
-        if user_form.is_valid():
-            user_form.save()
-            messages.success(request, 'مشخصات تغییر یافت!', 'success')
-            return redirect('orders:order_confirm')
-    else:
-        user_form = EditUserForm(instance=user)
-
-    if request.GET:
-        address_id = request.GET['shipping']
-        global order_address
-        order_address = get_object_or_404(UserAddress, user=request.user.id, id=address_id)
-    else:
-        order_address = None
-
-    context = {
-        'choice_address': choice_address,
+        action = request.POST.get('action')
+        if action == 'address':
+            add_address_form = AddressForm(request.POST)
+            if add_address_form.is_valid():
+                address = add_address_form.save(commit=False)
+                address.user = request.user
+                address.save()
+                return redirect('orders:order_confirm')
+        elif action == 'profile':
+            user_form = EditUserForm(request.POST, instance=request.user)
+            if user_form.is_valid():
+                user_form.save()
+                return redirect('orders:order_confirm')
+    return render(request, 'orders/order_confirm.html', {
+        'addresses': request.user.user_address.all(),
         'add_address_form': add_address_form,
-        'order_address': order_address,
-        'cart': cart,
-        'address_values': address_values,
-        'first_name': first_name,
-        'last_name': last_name,
         'user_form': user_form,
-    }
-    return render(request, 'orders/order_confirm.html', context)
+        'cart': Cart(request),
+    })
 
 
 @login_required
 def orders_list(request):
-    orders = request.user.orders.all()
-    context = {'orders': orders}
-    return render(request, 'orders/orders_list.html', context)
+    return render(request, 'orders/orders_list.html', {'orders': request.user.orders.all()})
 
 
 @login_required
+@require_POST
 def order_create(request):
+    address_id = request.POST.get('shipping', '')
+    if not address_id.isascii() or not address_id.isdecimal() or len(address_id) > 19:
+        messages.error(request, 'لطفا یک آدرس انتخاب کنید.')
+        return redirect('orders:order_confirm')
+    address = get_object_or_404(UserAddress, user=request.user, pk=address_id)
     cart = Cart(request)
-    order = Order.objects.create(user=request.user, address=order_address)
-    for item in cart:
-        OrderItem.objects.create(order=order, product=item['product'], price=item['price'],
-                                 quantity=item['quantity'])
+    items = list(cart)
+    if not items or len(items) != len(cart.cart) or any(
+        not item['product'].available or item['quantity'] > item['product'].quantity
+        for item in items
+    ):
+        messages.error(request, 'سبد خرید خالی است یا موجودی کالا تغییر کرده است.')
+        return redirect('cart:detail')
+    with transaction.atomic():
+        order = Order.objects.create(user=request.user, address=address)
+        OrderItem.objects.bulk_create([
+            OrderItem(order=order, product=item['product'], price=item['price'], quantity=item['quantity'])
+            for item in items
+        ])
     cart.clear()
-    return redirect('orders:order_detail', order.id)
+    return redirect('orders:order_detail', order.pk)
 
 
 @login_required
 def order_detail(request, order_id):
-    order = get_object_or_404(Order, user=request.user, id=order_id)
-    order_items = OrderItem.objects.filter(order=order)
-    context = {'order': order, 'order_items': order_items}
-    return render(request, 'orders/order_detail.html', context)
+    order = get_object_or_404(Order, user=request.user, pk=order_id)
+    return render(request, 'orders/order_detail.html', {
+        'order': order,
+        'order_items': order.items.all(),
+    })

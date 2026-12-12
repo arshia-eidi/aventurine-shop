@@ -165,7 +165,7 @@
                         <div class="cart_selected_single_caption">
                             <h4 class="product_title">{{ item.product }} ({{ item.quantity }})</h4>
                             <span class="numberof_item">{{ item.total_price }} تومان</span>
-                            <a href="{% url 'cart:cart_remove' item.product.id %}" class="text-danger">حذف</a>
+                            <form class="d-inline-block" method="post" action="{% url 'cart:cart_remove' item.product.id %}">{% csrf_token %}<button type="submit" class="text-danger">حذف</button></form>
                         </div>
                     </div>
                 {% endfor %}
